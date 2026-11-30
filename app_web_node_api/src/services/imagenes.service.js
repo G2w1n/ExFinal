@@ -80,7 +80,14 @@ const CARPETA = new URL('../../database/fotos/', import.meta.url);
 
 export async function cargarEjemplos(usuario, { reemplazar = false } = {}) {
   if (usuario && !esAdmin(usuario)) throw new AppError(403, 'Solo un administrador carga las fotos de ejemplo.');
-  const guia = JSON.parse(await fs.readFile(new URL('fotos.json', CARPETA), 'utf8'));
+  let guia;
+  try {
+    guia = JSON.parse(await fs.readFile(new URL('fotos.json', CARPETA), 'utf8'));
+  } catch {
+    // El proyecto todavía no trae fotos de ejemplo: se suben una por una en «Fotos de la página»
+    if (!usuario) return { escenas: 0, destinos: 0, omitidas: 0 };
+    throw new AppError(409, 'El proyecto todavía no trae fotos de ejemplo. Sube cada foto en su recuadro de esta página.');
+  }
   const leer = (clave) => fs.readFile(new URL(`${clave}.webp`, CARPETA));
   const resultado = { escenas: 0, destinos: 0, omitidas: 0 };
 

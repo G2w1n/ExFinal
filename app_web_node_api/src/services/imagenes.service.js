@@ -11,10 +11,33 @@ export const MAXIMO = 300 * 1024; // 300 KB (el navegador las achica a ~50 KB an
 const TIPOS = ['perfil', 'destino', 'escena'];
 const esAdmin = (u) => tieneRol(u, 'transandino', 'administrador') || tieneRol(u, 'aeropuerto', 'administrador');
 
-// Fotos de la página (tipo 'escena'): el id es fijo. Del 11 en adelante son paisajes para la galería de la portada.
+// Fotos de la página (tipo 'escena'): el id es fijo.
+// 1–4: aeropuerto, estacionamiento, auto y bus. Del 11 en adelante: lugares turísticos, 5 por ciudad de destino.
+export const LUGARES = {
+  // Cusco
+  11: { nombre: 'Machu Picchu', ciudad: 'Cusco', dato: 'Maravilla del mundo · a 3 h de la ciudad' },
+  17: { nombre: 'Plaza de Armas del Cusco', ciudad: 'Cusco', dato: 'Corazón de la capital inca' },
+  15: { nombre: 'Sacsayhuamán', ciudad: 'Cusco', dato: 'Fortaleza inca · a 10 min del centro' },
+  13: { nombre: 'Valle Sagrado', ciudad: 'Cusco', dato: 'Pueblos andinos y andenes incas' },
+  12: { nombre: 'Montaña de 7 colores', ciudad: 'Cusco', dato: 'Vinicunca · 5 200 m de altura' },
+  // Lima
+  21: { nombre: 'Plaza Mayor de Lima', ciudad: 'Lima', dato: 'Centro histórico · Patrimonio de la Humanidad' },
+  22: { nombre: 'Costa Verde de Miraflores', ciudad: 'Lima', dato: 'Malecón y acantilados frente al Pacífico' },
+  23: { nombre: 'Barranco', ciudad: 'Lima', dato: 'Barrio bohemio y Puente de los Suspiros' },
+  24: { nombre: 'Circuito Mágico del Agua', ciudad: 'Lima', dato: 'Fuentes de agua iluminadas de noche' },
+  25: { nombre: 'Huaca Pucllana', ciudad: 'Lima', dato: 'Pirámide preinca en plena ciudad' },
+  // Arequipa
+  16: { nombre: 'Arequipa y el Misti', ciudad: 'Arequipa', dato: 'La Ciudad Blanca y su volcán' },
+  31: { nombre: 'Monasterio de Santa Catalina', ciudad: 'Arequipa', dato: 'Una ciudad dentro de la ciudad' },
+  32: { nombre: 'Cañón del Colca', ciudad: 'Arequipa', dato: 'Uno de los más profundos del mundo · cóndores' },
+  33: { nombre: 'Mirador de Yanahuara', ciudad: 'Arequipa', dato: 'Arcos de sillar y vista a los volcanes' },
+  34: { nombre: 'Molino de Sabandía', ciudad: 'Arequipa', dato: 'Molino colonial de piedra volcánica' },
+  // Otros lugares de las rutas
+  14: { nombre: 'Huacachina', ciudad: 'Ica', dato: 'Oasis entre dunas · paseos en tubulares' },
+};
 export const ESCENAS = {
   1: 'Aeropuerto del Cusco', 2: 'Estacionamiento', 3: 'Auto', 4: 'Bus',
-  11: 'Machu Picchu', 12: 'Montaña de 7 colores', 13: 'Valle Sagrado', 14: 'Huacachina', 15: 'Sacsayhuamán', 16: 'Arequipa y el Misti',
+  ...Object.fromEntries(Object.entries(LUGARES).map(([id, l]) => [id, l.nombre])),
 };
 
 // El formato se comprueba por los primeros bytes del archivo, no por lo que diga el navegador
@@ -72,7 +95,7 @@ export async function borrar(usuario, tipo, idTexto) {
   if (!(await repo.borrar(tipo, id))) throw new AppError(404, 'No había foto que quitar.');
 }
 
-export const catalogo = async () => ({ escenas: ESCENAS, fotos: await repo.catalogo() });
+export const catalogo = async () => ({ escenas: ESCENAS, lugares: LUGARES, fotos: await repo.catalogo() });
 
 // Fotos de ejemplo incluidas en el proyecto (database/fotos): libres, ya achicadas a WebP, con su autor y licencia.
 // Llena solo las que faltan (o todas con reemplazar = true). Sirve para el botón de la app y para "npm run db:init".

@@ -17,7 +17,7 @@ import { PAISAJES, useFotos } from '../hooks/useFotos.js';
 // Galería de paisajes (fotos de la página guardadas en Neon); si no hay fotos, no aparece
 function Galeria() {
   const { buscar, escenas } = useFotos();
-  const fotos = PAISAJES.map((id) => ({ id, nombre: escenas[id], ...buscar('escena', id) })).filter((f) => f.url);
+  const fotos = PAISAJES.map((id) => ({ id, nombre: escenas[id], ...buscar('escena', id) })).filter((f) => f.url).slice(0, 9);
   if (!fotos.length) return null;
   return (
     <Revelar as="section" id="paisajes" className="bloque">

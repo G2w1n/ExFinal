@@ -92,7 +92,8 @@ export function ComprarPasaje() {
         {error && <p className="error-campo" role="alert">{error}</p>}
         <button className="btn btn-ta" type="submit" disabled={enviando}>{enviando ? 'Guardando…' : 'Registrar pasaje'}</button>
       </form>
-      <CarruselDestinos idRuta={viaje.id_ruta} />
+      <CarruselDestinos idRuta={viaje.id_ruta} quieto={Boolean(viaje.asiento)}
+        onElegirRuta={(id) => setViaje((v) => ({ ...v, id_ruta: String(id), asiento: null }))} />
       </div>
     </Pagina>
   );

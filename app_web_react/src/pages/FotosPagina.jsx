@@ -19,7 +19,7 @@ export function FotosPagina() {
   const { tiene } = useAuth();
   const avisar = useAvisos();
   const cliente = useQueryClient();
-  const { escenas, buscar, listo } = useFotos();
+  const { escenas, lugares, buscar, listo } = useFotos();
   const [rutas, setRutas] = useState(null);
   const [cargando, setCargando] = useState(false);
   const adminTA = tiene('transandino', 'administrador');
@@ -59,19 +59,26 @@ export function FotosPagina() {
         </div>
       </section>
 
-      <h2 className="titulo-seccion">Aeropuerto, estacionamiento y paisajes</h2>
-      <ul className="rejilla-destinos">
-        {Object.entries(escenas).map(([id, nombre], i) => {
-          const foto = buscar('escena', id);
-          return (
-            <motion.li key={id} className="tarjeta" {...entrada(i)}>
-              <h3>{nombre}</h3>
-              <SubirFoto tipo="escena" id={id} forma="banner" etiqueta="foto" vista={foto?.url} onCambio={refrescar} />
-              <Credito texto={foto?.credito} />
-            </motion.li>
-          );
-        })}
-      </ul>
+      {[['Aeropuerto, estacionamiento y vehículos', ['1', '2', '3', '4']],
+        ...Object.entries(Object.groupBy(Object.entries(lugares), ([, l]) => l.ciudad)).map(([ciudad, ls]) => [`Lugares turísticos de ${ciudad}`, ls.map(([id]) => id)]),
+      ].map(([titulo, ids]) => (
+        <section key={titulo}>
+          <h2 className="titulo-seccion">{titulo} <span className="contador-fotos">{ids.filter((id) => buscar('escena', id)).length} de {ids.length}</span></h2>
+          <ul className="rejilla-destinos">
+            {ids.map((id, i) => {
+              const foto = buscar('escena', id);
+              return (
+                <motion.li key={id} className="tarjeta" {...entrada(i)}>
+                  <h3>{escenas[id]}</h3>
+                  {lugares[id]?.dato && <p className="nota">{lugares[id].dato}</p>}
+                  <SubirFoto tipo="escena" id={id} forma="banner" etiqueta="foto" vista={foto?.url} onCambio={refrescar} />
+                  <Credito texto={foto?.credito} />
+                </motion.li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
 
       <h2 className="titulo-seccion">Destinos (una foto por ruta)</h2>
       {!adminTA && <p className="nota">Solo el administrador de TransAndino cambia estas fotos; aquí puedes verlas.</p>}

@@ -7,7 +7,8 @@ export const CLAVE_FOTOS = ['fotos-catalogo'];
 
 // Ids fijos de las fotos de la página (iguales a los de la API)
 export const ESCENA = { aeropuerto: 1, estacionamiento: 2, auto: 3, bus: 4 };
-export const PAISAJES = [11, 12, 13, 14, 15, 16];
+// Paisajes de la galería de la portada (si no hay foto, no se muestran)
+export const PAISAJES = [11, 12, 13, 14, 15, 16, 17, 21, 22, 31, 32];
 
 export function useFotos() {
   const { data } = useQuery({ queryKey: CLAVE_FOTOS, queryFn: imagenesApi.catalogo, staleTime: 5 * 60 * 1000, retry: 1 });
@@ -16,5 +17,12 @@ export function useFotos() {
     const f = fotos.find((x) => x.tipo === tipo && Number(x.id) === Number(id));
     return f ? { url: imagenesApi.url(tipo, id, f.version), credito: f.credito, version: f.version } : null;
   };
-  return { listo: Boolean(data), escenas: data?.escenas ?? {}, buscar };
+    // Lugares turísticos con foto, agrupados por ciudad: { Cusco: [{ id, nombre, dato, url, credito }], … }
+  const lugares = data?.lugares ?? {};
+  const porCiudad = {};
+  Object.entries(lugares).forEach(([id, l]) => {
+    const f = buscar('escena', id);
+    if (f) (porCiudad[l.ciudad] ??= []).push({ id: Number(id), ...l, ...f });
+  });
+  return { listo: Boolean(data), escenas: data?.escenas ?? {}, lugares, porCiudad, buscar };
 }

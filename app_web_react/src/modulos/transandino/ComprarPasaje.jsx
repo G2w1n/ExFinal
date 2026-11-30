@@ -13,6 +13,7 @@ import { useAuth } from '../../context/AuthContext.jsx';
 import { useAvisos } from '../../context/AvisosContext.jsx';
 import { fechaHora, hoyEnLima, soles } from '../../utils/formato.js';
 import { FormViaje } from './FormViaje.jsx';
+import { CarruselDestinos } from '../../components/CarruselDestinos.jsx';
 
 export function ComprarPasaje() {
   const { tiene } = useAuth();
@@ -80,6 +81,7 @@ export function ComprarPasaje() {
     <Pagina modulo="transandino" titulo={esPersonal ? 'Venta presencial' : 'Comprar pasaje'}
       intro={esPersonal ? 'Vende un pasaje en ventanilla a un cliente registrado.' : 'Elige tu ruta, la fecha y tu asiento.'}>
       {!esPersonal && <PasosViaje actual={0} />}
+      <div className="compra-con-carrusel">
       <form className="tarjeta formulario" onSubmit={comprar}>
         {esPersonal && (
           <label>Correo del cliente
@@ -90,6 +92,9 @@ export function ComprarPasaje() {
         {error && <p className="error-campo" role="alert">{error}</p>}
         <button className="btn btn-ta" type="submit" disabled={enviando}>{enviando ? 'Guardando…' : 'Registrar pasaje'}</button>
       </form>
+      <CarruselDestinos idRuta={viaje.id_ruta} quieto={Boolean(viaje.asiento)}
+        onElegirRuta={(id) => setViaje((v) => ({ ...v, id_ruta: String(id), asiento: null }))} />
+      </div>
     </Pagina>
   );
 }

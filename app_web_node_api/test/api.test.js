@@ -46,3 +46,17 @@ test('subir una imagen sin sesión responde 401', async () => {
   const r = await fetch(`${base}/imagenes/perfil/1`, { method: 'PUT', headers: { 'Content-Type': 'image/png' }, body: new Uint8Array([1, 2, 3]) });
   assert.equal(r.status, 401);
 });
+
+test('pasajero frecuente: niveles por puntos', async () => {
+  const { nivelDe } = await import('../src/services/cliente.service.js');
+  assert.equal(nivelDe(0).nombre, 'Explorador');
+  assert.equal(nivelDe(30).nombre, 'Viajero');
+  assert.equal(nivelDe(45).faltan, 35);
+  assert.equal(nivelDe(120).siguiente, null);
+});
+
+test('rutas de administración sin sesión responden 401', async () => {
+  for (const ruta of ['/admin/resumen', '/admin/rutas', '/mi/puntos']) {
+    assert.equal((await fetch(`${base}${ruta}`)).status, 401, ruta);
+  }
+});

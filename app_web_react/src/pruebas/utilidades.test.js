@@ -80,3 +80,21 @@ describe('imágenes', async () => {
     expect(armarMenu({ roles: { transandino: 'empleado' } })[0].opciones.map(([r]) => r)).not.toContain('/app/fotos');
   });
 });
+
+describe('menú de administración (fase 14)', () => {
+  const opciones = (u, modulo) => armarMenu(u).find((g) => g.modulo === modulo)?.opciones.map(([r]) => r) ?? [];
+  it('el admin de TransAndino maneja rutas, personal y bitácora', () => {
+    const u = { roles: { transandino: 'administrador', aeropuerto: 'cliente' } };
+    expect(opciones(u, 'admin')).toEqual(expect.arrayContaining(['/app/admin/rutas', '/app/admin/ocupacion', '/app/admin/reportes', '/app/admin/personal', '/app/admin/bitacora']));
+    expect(opciones(u, 'crm')).toContain('/app/crm/campanas');
+  });
+  it('el empleado del aeropuerto solo ve reportes y reseñas', () => {
+    const u = { roles: { aeropuerto: 'empleado' } };
+    expect(opciones(u, 'admin')).toEqual(['/app/admin/reportes']);
+    expect(opciones(u, 'crm')).toContain('/app/crm/resenas');
+    expect(opciones(u, 'crm')).not.toContain('/app/crm/campanas');
+  });
+  it('el cliente no ve administración', () => {
+    expect(armarMenu({ roles: { transandino: 'cliente', aeropuerto: 'cliente' } }).map((g) => g.modulo)).not.toContain('admin');
+  });
+});

@@ -139,7 +139,9 @@ export async function notificacionesPersonal({ pasajes, reservas }) {
 export async function notificacionesCliente(idUsuario) {
   const { rows } = await pool.query(`
     WITH ahora AS (SELECT (NOW() AT TIME ZONE 'America/Lima') AS t)
-    SELECT 'viaje' AS tipo, 'Tu bus ' || r.origen || ' → ' || r.destino || ' sale ' || to_char(p.fecha_salida, 'DD/MM HH24:MI') AS texto,
+    SELECT 'viaje' AS tipo,
+           CASE WHEN p.fecha_salida < a.t + INTERVAL '24 hours' THEN 'Recordatorio: tu bus ' ELSE 'Tu bus ' END
+             || r.origen || ' → ' || r.destino || ' sale ' || to_char(p.fecha_salida, 'DD/MM HH24:MI') AS texto,
            '/app/mis-viajes' AS enlace, p.fecha_salida::text AS orden
       FROM compras_pasajes p JOIN rutas r ON r.id = p.id_ruta, ahora a
      WHERE p.id_usuario = $1 AND p.estado IN ('pagado', 'registrado') AND p.fecha_salida BETWEEN a.t AND a.t + INTERVAL '48 hours'
@@ -147,10 +149,23 @@ export async function notificacionesCliente(idUsuario) {
     SELECT 'espacio', 'Tu espacio ' || e.codigo || ' ya está listo', '/app/mis-viajes', e.fecha_hora_entrada::text
       FROM reservas_estacionamiento e WHERE e.id_usuario = $1 AND e.estado = 'preparado'
     UNION ALL
+    SELECT 'llegada', 'Hoy llegas a ' || r.destino || ' a las ' || to_char(p.hora_llegada, 'HH24:MI'), '/app/mis-viajes', p.hora_llegada::text
+      FROM compras_pasajes p JOIN rutas r ON r.id = p.id_ruta, ahora a
+     WHERE p.id_usuario = $1 AND p.estado = 'pagado' AND p.hora_llegada::date = a.t::date
+    UNION ALL
+    SELECT 'resena', '¿Qué tal tu viaje ' || r.origen || ' → ' || r.destino || '? Califícalo', '/app/transandino/mis-pasajes', p.hora_llegada::text
+      FROM compras_pasajes p JOIN rutas r ON r.id = p.id_ruta, ahora a
+     WHERE p.id_usuario = $1 AND p.estado = 'abordado' AND p.hora_llegada > a.t - INTERVAL '30 days'
+       AND NOT EXISTS (SELECT 1 FROM resenas s WHERE s.id_pasaje = p.id)
+    UNION ALL
+    SELECT 'campana', ca.mensaje, '/app/perfil', ca.creado::text
+      FROM campanas ca JOIN campana_clientes cc ON cc.id_campana = ca.id
+     WHERE cc.id_usuario = $1 AND ca.creado > NOW() - INTERVAL '60 days'
+    UNION ALL
     SELECT 'pendiente', x.codigo || ' está pendiente de pago', x.enlace, x.fecha::text FROM (
       SELECT codigo, '/app/transandino/mis-pasajes' AS enlace, fecha_salida AS fecha FROM compras_pasajes WHERE id_usuario = $1 AND estado = 'registrado'
       UNION ALL SELECT codigo, '/app/aeropuerto/mis-reservas', fecha_hora_entrada FROM reservas_estacionamiento WHERE id_usuario = $1 AND estado = 'registrado'
     ) x
-    ORDER BY orden LIMIT 12`, [idUsuario]);
+    ORDER BY orden LIMIT 15`, [idUsuario]);
   return rows;
 }

@@ -5,9 +5,11 @@ import { SubirFoto } from '../components/SubirFoto.jsx';
 import { useFotoPerfil } from '../components/Avatar.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { MODULOS } from '../utils/menu.js';
+import { CuentaCliente } from '../perfil/CuentaCliente.jsx';
 
 export function MiPerfil() {
-  const { usuario, actualizar } = useAuth();
+  const { usuario, actualizar, tiene } = useAuth();
+  const esCliente = tiene('transandino', 'cliente') || tiene('aeropuerto', 'cliente');
   const vista = useFotoPerfil(usuario.id, usuario.foto_v);
 
   return (
@@ -29,6 +31,7 @@ export function MiPerfil() {
           </dl>
         </section>
       </div>
+      {esCliente && <CuentaCliente nombre={usuario.nombre} />}
     </Pagina>
   );
 }

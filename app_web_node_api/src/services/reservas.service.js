@@ -1,5 +1,6 @@
 // src/services/reservas.service.js
 // Reglas del Aeropuerto: tarifa calculada en el servidor, estados en orden y enlace con el pasaje
+import { registrarReembolso } from '../repositories/reembolsos.repository.js';
 import { enTransaccion } from '../config/db.js';
 import * as repo from '../repositories/reservas.repository.js';
 import * as pasajes from '../repositories/pasajes.repository.js';
@@ -134,17 +135,32 @@ export async function pagar(usuario, id, { metodo }) {
   return { reserva: await repo.porId(id), pago };
 }
 
+const HORAS_PARA_REEMBOLSO = 24;
+const horasHasta = (fechaTexto) => (Date.parse(`${fechaTexto.replace(' ', 'T')}-05:00`) - Date.now()) / 36e5;
+
+// Cancelar: sin pagar, siempre. Pagada: el cliente hasta 24 h antes del ingreso (se le devuelve todo);
+// el personal, mientras el vehículo no haya salido (también con reembolso).
 export async function cancelar(usuario, id) {
   const e = await obtenerPermitido(usuario, id);
-  if (e.estado !== 'registrado' && !esPersonalAero(usuario)) throw new AppError(409, 'Una reserva pagada solo la cancela el personal del aeropuerto.');
-  await pasarA(usuario, id, 'cancelado', 'Reserva cancelada');
-  return repo.porId(id);
+  const personal = esPersonalAero(usuario);
+  let reembolso = null;
+  if (['pagado', 'preparado'].includes(e.estado)) {
+    if (!personal && horasHasta(e.fecha_hora_entrada) < HORAS_PARA_REEMBOLSO) {
+      throw new AppError(409, `Faltan menos de ${HORAS_PARA_REEMBOLSO} horas para tu ingreso: acércate a la caja del aeropuerto.`);
+    }
+    reembolso = Number(e.monto);
+  }
+  await pasarA(usuario, id, 'cancelado', reembolso !== null ? `Reserva cancelada · reembolso S/ ${reembolso.toFixed(2)}` : 'Reserva cancelada',
+    reembolso !== null ? (db) => registrarReembolso(db, { entidad: 'reserva', id, idUsuario: e.id_usuario, monto: reembolso,
+      motivo: personal ? 'Cancelada por el personal' : `Cancelada por el cliente con más de ${HORAS_PARA_REEMBOLSO} h de anticipación` }) : undefined);
+  return { ...(await repo.porId(id)), reembolso };
 }
 
 // Personal del aeropuerto: preparar el espacio, finalizar (el vehículo salió) o cancelar
 export async function cambiarEstado(usuario, id, { estado }) {
   const notas = { preparado: 'Espacio preparado', finalizado: 'El vehículo salió', cancelado: 'Cancelada por el personal' };
   if (!notas[estado]) throw new AppError(400, 'Estado no válido.');
+  if (estado === 'cancelado') return cancelar(usuario, id);
   await pasarA(usuario, id, estado, notas[estado]);
   return repo.porId(id);
 }

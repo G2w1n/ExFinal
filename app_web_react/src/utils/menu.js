@@ -36,7 +36,7 @@ export function armarMenu(usuario) {
     grupos.push({ modulo: 'ventanilla', titulo: 'Ventanilla', opciones });
   }
   if (personal.includes(ta) || personal.includes(aero)) {
-    const opciones = [['/app/crm', 'Clientes'], ['/app/crm/indicadores', 'Indicadores'], ['/app/crm/resenas', 'Reseñas']];
+    const opciones = [['/app/crm', 'Clientes'], ['/app/crm/indicadores', 'Indicadores'], ['/app/crm/negocio', 'Indicadores del negocio'], ['/app/crm/resenas', 'Reseñas']];
     if (ta === 'administrador' || aero === 'administrador') opciones.push(['/app/crm/campanas', 'Campañas']);
     grupos.push({ modulo: 'crm', titulo: 'CRM', opciones });
     // Administración: reportes para todo el personal; lo demás según el rol de cada app

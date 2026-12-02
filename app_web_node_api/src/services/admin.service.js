@@ -111,6 +111,20 @@ export async function resenas() {
 
 export const campanas = () => repo.campanas();
 
+// Indicadores medidos en la base: ticket promedio, venta cruzada, satisfacción, ocupación, cancelaciones
+export async function negocio() {
+  const d = await repo.negocio();
+  const div = (a, b) => (Number(b) ? Number(a) / Number(b) : 0);
+  return {
+    ...d,
+    ticket_promedio: Math.round(div(d.ventas, d.operaciones) * 100) / 100,
+    venta_cruzada: Math.round(div(d.enlazados, d.pasajes_cusco) * 1000) / 10,
+    tasa_cancelacion: Math.round(div(d.cancelados, d.registros) * 1000) / 10,
+    ocupacion: Math.round(Number(d.ocupacion) * 1000) / 10,
+    medido_en: new Date().toISOString(),
+  };
+}
+
 const SEGMENTOS = ['todos', 'frecuente', 'regular', 'nuevo', 'inactivo'];
 export async function crearCampana(usuario, body) {
   const nombre = texto(body.nombre, 'El nombre', { min: 3, max: 80 });

@@ -13,5 +13,6 @@ export const ocupacion = async (req, res) => res.json(await s.ocupacion(req.quer
 export const ventas = async (req, res) => res.json(await s.ventas(req.usuario, req.query));
 export const bitacora = async (req, res) => res.json(await s.bitacora(req.usuario, req.query));
 export const resenas = async (_req, res) => res.json(await s.resenas());
+export const negocio = async (_req, res) => res.json(await s.negocio());
 export const campanas = async (_req, res) => res.json(await s.campanas());
 export const crearCampana = async (req, res) => res.status(201).json(await s.crearCampana(req.usuario, req.body ?? {}));

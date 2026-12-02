@@ -148,3 +148,25 @@ export async function crearCampana(db, { nombre, segmento, mensaje, cupon, idAut
   await db.query(`INSERT INTO campana_clientes (id_campana, id_usuario) SELECT $1, unnest($2::int[])`, [id, clientes]);
   return id;
 }
+
+// ----- Indicadores del negocio medidos en la base (para la sustentación) -----
+export async function negocio() {
+  const { rows } = await pool.query(`
+    WITH ventas AS (SELECT COALESCE(SUM(monto), 0) AS total, COUNT(*)::int AS operaciones FROM pagos),
+         cusco AS (SELECT p.id, EXISTS (SELECT 1 FROM reservas_estacionamiento e WHERE e.id_pasaje = p.id AND e.estado <> 'cancelado') AS enlazado
+                     FROM compras_pasajes p JOIN rutas r ON r.id = p.id_ruta WHERE r.destino = 'Cusco' AND p.estado <> 'cancelado'),
+         salidas AS (SELECT id_ruta, fecha_salida, COUNT(*) AS vendidos FROM compras_pasajes WHERE estado <> 'cancelado' GROUP BY 1, 2)
+    SELECT (SELECT total FROM ventas) AS ventas, (SELECT operaciones FROM ventas) AS operaciones,
+           (SELECT COUNT(*)::int FROM compras_pasajes WHERE estado <> 'cancelado') AS pasajes,
+           (SELECT COUNT(*)::int FROM reservas_estacionamiento WHERE estado <> 'cancelado') AS reservas,
+           (SELECT COUNT(*)::int FROM cusco) AS pasajes_cusco, (SELECT COUNT(*)::int FROM cusco WHERE enlazado) AS enlazados,
+           (SELECT ROUND(COALESCE(AVG(estrellas), 0), 2) FROM resenas) AS satisfaccion, (SELECT COUNT(*)::int FROM resenas) AS resenas,
+           (SELECT ROUND(COALESCE(AVG(vendidos) / 40.0, 0), 4) FROM salidas) AS ocupacion,
+           (SELECT COUNT(*)::int FROM compras_pasajes WHERE estado = 'cancelado')
+             + (SELECT COUNT(*)::int FROM reservas_estacionamiento WHERE estado = 'cancelado') AS cancelados,
+           (SELECT COUNT(*)::int FROM compras_pasajes) + (SELECT COUNT(*)::int FROM reservas_estacionamiento) AS registros,
+           (SELECT COALESCE(SUM(monto), 0) FROM reembolsos) AS devuelto,
+           (SELECT COUNT(DISTINCT id_usuario)::int FROM pagos) AS clientes_que_pagan,
+           (SELECT COUNT(*)::int FROM estados_historial) AS cambios_trazados`);
+  return rows[0];
+}

@@ -1099,3 +1099,42 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
 .aparece { animation: aparece 0.25s ease-out both; }
 @keyframes aparece { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: none; } }
 .ida-vuelta .interruptor { display: flex; flex-direction: row; align-items: center; gap: 10px; overflow: visible; }
+
+/* ===================== Fase 15 · Indicadores del negocio ===================== */
+.negocio-hero { margin-bottom: 22px; background: linear-gradient(120deg, #0f2740, #1f6b44 70%, #2f8f5c); }
+.negocio-hero h2 { font-size: clamp(1.4rem, 3.4vw, 2.3rem); }
+.negocio-hero code, .kpi-formula code, .ad code, .lista-formulas code { font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size: 0.82rem; }
+.negocio-hero code { background: rgba(255, 255, 255, 0.14); padding: 3px 8px; border-radius: 6px; }
+.cifra-grande { display: inline-block; min-width: 2.4ch; color: #ffd28a; font-size: 1.35em; }
+.negocio-bloque { margin: 26px 0; }
+.pastilla-vivo { margin-left: 8px; padding: 2px 10px; border-radius: 999px; background: #e6f7ee; color: #1f6b44; font-size: 0.75rem; font-weight: 700; vertical-align: middle; animation: latido 1.8s ease infinite; }
+.kpi-formula code { color: var(--tinta-suave); background: var(--fondo); padding: 2px 6px; border-radius: 6px; align-self: flex-start; }
+.kpi-formula small { color: var(--tinta-suave); }
+.kpi-formula > span:first-child { color: var(--tinta-suave); font-weight: 600; }
+.antes-despues { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.ad h3 { margin: 0 0 4px; font-size: 1rem; }
+.ad code { display: inline-block; margin-bottom: 10px; color: var(--tinta-suave); }
+.ad-fila { display: grid; grid-template-columns: 44px 1fr auto; gap: 8px; align-items: center; margin: 6px 0; font-size: 0.85rem; }
+.ad-barra { height: 12px; border-radius: 999px; background: var(--fondo); overflow: hidden; }
+.ad-barra span { display: block; height: 100%; border-radius: inherit; }
+.ad-barra .antes { background: #c9d2da; }
+.ad-barra .despues { background: linear-gradient(90deg, var(--ta), #45b07a); }
+.ad-mejora { margin: 8px 0 0; font-weight: 800; color: var(--ta); }
+.simulador { display: grid; gap: 14px; }
+.control { display: grid; gap: 6px; font-size: 0.9rem; }
+.control span { display: flex; justify-content: space-between; gap: 10px; }
+.control input[type="range"] { width: 100%; accent-color: var(--ta); }
+.lista-formulas { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 8px; font-size: 0.9rem; }
+.lista-formulas li span { display: block; color: var(--tinta-suave); font-size: 0.8rem; }
+.lista-formulas code { background: var(--fondo); padding: 2px 6px; border-radius: 6px; }
+.total-formula { padding-top: 8px; border-top: 1px dashed var(--linea); font-size: 1.05rem; color: var(--ta); }
+.fila-destacada { background: var(--ta-suave); }
+.punto-color { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; }
+.matriz td { text-align: center; font-size: 1.1rem; font-weight: 700; }
+.matriz .nota-2 { color: var(--ta); background: rgba(31, 107, 68, 0.08); }
+.matriz .nota-1 { color: #b5841b; }
+.matriz .nota-0 { color: var(--peligro); }
+.cuando { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin-top: 16px; }
+.cuando h3 { margin: 0 0 6px; font-size: 1rem; }
+.cuando p { margin: 6px 0 0; font-size: 0.9rem; }
+.cuando .si { color: var(--ta); } .cuando .no { color: var(--peligro); }

@@ -25,6 +25,7 @@ r.get('/ocupacion', personalTA, h(c.ocupacion));
 r.get('/reportes/ventas', h(c.ventas));
 r.get('/bitacora', algunAdmin, h(c.bitacora));
 r.get('/resenas', h(c.resenas));
+r.get('/negocio', h(c.negocio));
 r.get('/campanas', algunAdmin, h(c.campanas));
 r.post('/campanas', algunAdmin, h(c.crearCampana));
 export default r;

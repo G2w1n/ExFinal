@@ -111,6 +111,7 @@ export const openapi = {
     '/admin/ocupacion': { get: op('Administración', 'Asientos vendidos por ruta y día', { security: conSesion, parameters: query('desde', 'dias') }) },
     '/admin/reportes/ventas': { get: op('Administración', 'Ventas por día, ruta y medio de pago', { security: conSesion, parameters: query('desde', 'hasta') }) },
     '/admin/bitacora': { get: op('Administración', 'Bitácora de cambios de estado (administradores)', { security: conSesion, parameters: query('entidad', 'buscar') }) },
+    '/admin/negocio': { get: op('Administración', 'Indicadores del negocio medidos en la base', { security: conSesion }) },
     '/admin/resenas': { get: op('CRM', 'Reseñas con promedio y reparto por estrellas', { security: conSesion }) },
     '/admin/campanas': {
       get: op('CRM', 'Campañas enviadas', { security: conSesion }),

@@ -105,6 +105,7 @@ export const adminApi = {
   ventas: (desde, hasta) => datos(api.get('/admin/reportes/ventas', { params: { desde, hasta } })),
   bitacora: (params) => datos(api.get('/admin/bitacora', { params })),
   resenas: () => datos(api.get('/admin/resenas')),
+  negocio: () => datos(api.get('/admin/negocio')),
   campanas: () => datos(api.get('/admin/campanas')),
   crearCampana: (d) => datos(api.post('/admin/campanas', d)),
 };

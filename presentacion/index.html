@@ -1,0 +1,635 @@
+<title>Viaje a Cusco · Sustentación</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Concepto: lámina de proyección nocturna sobre los Andes — fondo noche, verde TransAndino, azul cielo del aeropuerto, cobre para lo que importa */
+:root {
+  --noche: #0a151d; --panel: #112330; --panel2: #16303f; --linea: #24404f;
+  --tinta: #eaf1ec; --suave: #9db3ab; --andes: #3ccf8e; --cielo: #5aa9ff; --cobre: #f2994a; --alerta: #ff6b5e; --oro: #ffd28a;
+  --display: 'Space Grotesk', 'Inter Display', Inter, system-ui, sans-serif;
+  --texto: Inter, system-ui, sans-serif;
+  --mono: 'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace;
+  color-scheme: dark;
+}
+html, body { height: 100%; }
+body { margin: 0; background: var(--noche); color: var(--tinta); font: 400 16px/1.45 var(--texto); overflow: hidden;
+  padding-left: max(0px, env(safe-area-inset-left, 0px)); padding-right: max(0px, env(safe-area-inset-right, 0px)); }
+.marco { position: fixed; inset: 0; display: grid; place-items: center; }
+.escenario { position: relative; width: 1280px; height: 720px; transform-origin: center; flex: none; }
+.lamina { position: absolute; inset: 0; padding: 54px 70px 64px; box-sizing: border-box; overflow: hidden; opacity: 0; visibility: hidden;
+  background: radial-gradient(1200px 520px at 85% -10%, rgba(90, 169, 255, 0.10), transparent 60%), radial-gradient(900px 500px at -10% 110%, rgba(60, 207, 142, 0.10), transparent 60%), var(--noche);
+  transition: opacity .5s ease, visibility .5s; display: flex; flex-direction: column; gap: 18px; }
+.lamina.activa { opacity: 1; visibility: visible; }
+.etiqueta { font: 600 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--andes); display: flex; gap: 10px; align-items: center; }
+.etiqueta b { color: var(--noche); background: var(--andes); padding: 4px 8px; border-radius: 4px; letter-spacing: .06em; }
+.etiqueta.cielo { color: var(--cielo); } .etiqueta.cielo b { background: var(--cielo); }
+.etiqueta.cobre { color: var(--cobre); } .etiqueta.cobre b { background: var(--cobre); }
+h1, h2 { font-family: var(--display); margin: 0; text-wrap: balance; letter-spacing: -.01em; }
+h2 { font-size: 40px; line-height: 1.08; }
+h2 em { font-style: normal; color: var(--oro); }
+.bajada { margin: 0; color: var(--suave); font-size: 18px; max-width: 62ch; }
+.mono { font-family: var(--mono); }
+code { font: 500 14px var(--mono); color: var(--oro); background: rgba(255, 210, 138, .08); border: 1px solid rgba(255, 210, 138, .2); padding: 2px 8px; border-radius: 6px; }
+.fila { display: flex; gap: 18px; } .col { display: flex; flex-direction: column; gap: 12px; }
+.caja { background: var(--panel); border: 1px solid var(--linea); border-radius: 14px; padding: 16px 18px; }
+.pie-fuente { position: absolute; left: 70px; bottom: 26px; font: 12px var(--mono); color: var(--suave); }
+/* Pasos: lo que aparece con → o ↓ */
+[data-paso] { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .55s cubic-bezier(.2,.8,.2,1); }
+[data-paso].visto { opacity: 1; transform: none; }
+/* Navegación */
+.barra { position: fixed; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 12px; padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  background: linear-gradient(transparent, rgba(5, 12, 17, .85)); z-index: 5; font: 12px var(--mono); color: var(--suave); }
+.barra button { background: rgba(255,255,255,.06); border: 1px solid var(--linea); color: var(--tinta); border-radius: 8px; padding: 6px 10px; font: 600 12px var(--mono); cursor: pointer; }
+.barra button:hover, .barra button:focus-visible { border-color: var(--andes); outline: none; }
+.progreso { flex: 1; height: 4px; background: rgba(255,255,255,.08); border-radius: 4px; overflow: hidden; }
+.progreso span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--andes), var(--cielo)); transition: width .4s; }
+.ayuda { display: none; } @media (min-width: 900px) { .ayuda { display: inline; } }
+/* Modo PDF: todas las láminas una debajo de otra, completas */
+body.pdf { overflow: visible; height: auto; } body.pdf .marco { position: static; display: block; } body.pdf .escenario { transform: none !important; height: auto; }
+body.pdf .lamina { position: relative; opacity: 1; visibility: visible; height: 720px; page-break-after: always; break-after: page; }
+body.pdf [data-paso] { opacity: 1; transform: none; transition: none; } body.pdf .barra { display: none; }
+body.pdf *, body.pdf *::before, body.pdf *::after { animation-play-state: paused !important; transition: none !important; }
+@page { size: 1280px 720px; margin: 0; }
+@media (prefers-reduced-motion: reduce) { [data-paso] { transition: opacity .2s; transform: none; } .anim { animation: none !important; } }
+</style>
+<style>
+/* Portada */
+.portada { justify-content: flex-start; padding-top: 88px; }
+.portada > *:not(svg) { position: relative; z-index: 1; }
+.portada svg.andes { position: absolute; inset: 0; width: 100%; height: 100%; }
+.portada h1 { font-size: 92px; line-height: .95; position: relative; }
+.portada h1 span { color: var(--andes); }
+.portada .sub { position: relative; font-size: 22px; color: var(--tinta); max-width: 30ch; margin: 0; }
+.integrantes { position: relative; display: flex; gap: 28px; font-size: 15px; color: var(--suave); }
+.integrantes strong { color: var(--tinta); display: block; font-size: 16px; }
+.ruta-bus { stroke-dasharray: 10 10; animation: ruta 30s linear infinite; }
+@keyframes ruta { to { stroke-dashoffset: -400; } }
+/* Islas del problema */
+.islas { display: grid; grid-template-columns: 1fr 160px 1fr; gap: 0; align-items: center; margin-top: 8px; }
+.isla { padding: 22px; border-radius: 18px; border: 1px solid var(--linea); background: var(--panel); }
+.isla h3 { margin: 0 0 6px; font: 700 22px var(--display); } .isla p { margin: 4px 0; color: var(--suave); }
+.isla.ta { border-top: 4px solid var(--andes); } .isla.ae { border-top: 4px solid var(--cielo); }
+.brecha { text-align: center; font: 600 13px var(--mono); color: var(--alerta); }
+.brecha .rayo { font-size: 44px; display: block; animation: parpadeo 1.6s ease-in-out infinite; }
+@keyframes parpadeo { 50% { opacity: .35; } }
+.objetivos { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+.objetivo { padding: 12px; border-radius: 12px; border: 1px solid var(--linea); color: var(--suave); font-size: 13px; min-height: 64px; }
+.objetivo strong { display: block; color: var(--tinta); font-size: 14px; margin-bottom: 2px; }
+.objetivo.si { border-color: var(--andes); background: rgba(60, 207, 142, .1); color: var(--tinta); box-shadow: 0 0 0 1px var(--andes) inset; }
+/* Carriles de proceso */
+.carriles { position: relative; border: 1px solid var(--linea); border-radius: 14px; overflow: hidden; }
+.carril { display: grid; grid-template-columns: 150px 1fr; min-height: 78px; border-bottom: 1px solid var(--linea); }
+.carril:last-child { border-bottom: 0; }
+.carril > b { display: flex; align-items: center; padding: 0 14px; background: var(--panel); font: 600 13px var(--texto); color: var(--suave); border-right: 1px solid var(--linea); }
+.carril .pasos { position: relative; }
+.paso-caja { position: absolute; top: 14px; width: 150px; min-height: 48px; padding: 8px 10px; box-sizing: border-box; border-radius: 10px; background: var(--panel2); border: 1px solid var(--linea); font-size: 12.5px; line-height: 1.3; }
+.paso-caja.error { border-color: var(--alerta); box-shadow: 0 0 0 1px rgba(255, 107, 94, .4) inset; }
+.paso-caja.error::after { content: '!'; position: absolute; top: -9px; right: -9px; width: 20px; height: 20px; border-radius: 50%; background: var(--alerta); color: #1b0b09; font: 800 13px/20px var(--texto); text-align: center; }
+.paso-caja.ok { border-color: var(--andes); } .paso-caja.sis { border-color: var(--cielo); background: rgba(90, 169, 255, .12); }
+.paso-caja.ok::after { content: '✓'; position: absolute; top: -9px; right: -9px; width: 20px; height: 20px; border-radius: 50%; background: var(--andes); color: #06201a; font: 800 12px/20px var(--texto); text-align: center; }
+.flechas { position: absolute; inset: 0; pointer-events: none; }
+.reloj { display: flex; gap: 14px; }
+.reloj .caja { flex: 1; display: flex; align-items: baseline; gap: 10px; }
+.reloj strong { font: 700 34px var(--display); }
+.malo strong { color: var(--alerta); } .bueno strong { color: var(--andes); }
+/* Tablas */
+table.t { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.t th, table.t td { padding: 9px 12px; border-bottom: 1px solid var(--linea); text-align: left; vertical-align: top; }
+table.t thead th { font: 600 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--suave); }
+table.t td.antes { color: #ffb3ab; } table.t td.despues { color: #b9f3d6; }
+table.t tr.dest { background: rgba(60, 207, 142, .08); }
+/* Barras antes/después */
+.medidas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.medida h3 { margin: 0 0 4px; font: 600 16px var(--display); }
+.medida .linea { display: grid; grid-template-columns: 52px 1fr 70px; align-items: center; gap: 8px; font-size: 13px; margin: 8px 0; }
+.medida .b { height: 16px; border-radius: 8px; background: rgba(255,255,255,.06); overflow: hidden; }
+.medida .b span { display: block; height: 100%; width: 0; border-radius: inherit; transition: width 1.1s cubic-bezier(.2,.8,.2,1); }
+.medida .b .a { background: var(--alerta); } .medida .b .d { background: var(--andes); }
+.medida .mejora { font: 700 22px var(--display); color: var(--andes); margin: 4px 0 0; }
+.bloqueos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.bloqueo { padding: 12px; border-radius: 12px; background: var(--panel); border: 1px solid var(--linea); font-size: 13px; }
+.bloqueo b { font: 700 13px var(--mono); color: var(--cobre); display: block; }
+/* Capturas */
+.capturas { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; gap: 14px; flex: 1; min-height: 0; }
+.captura { position: relative; margin: 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--linea); background: var(--panel); }
+.captura img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
+.captura.grande { grid-row: span 2; }
+.captura figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 12px 10px; background: linear-gradient(transparent, rgba(5, 12, 17, .92)); font-size: 13px; }
+.captura figcaption b { color: var(--andes); }
+/* Indicadores */
+.indicadores { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.ind { padding: 14px; border-radius: 14px; background: var(--panel); border: 1px solid var(--linea); display: flex; flex-direction: column; gap: 8px; }
+.ind h3 { margin: 0; font: 600 15px/1.2 var(--display); min-height: 36px; }
+.ind code { font-size: 11px; padding: 4px 6px; line-height: 1.35; display: block; }
+.ind .ad { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; font-family: var(--display); white-space: nowrap; }
+.ind .ad.moneda .x { font-size: 15px; } .ind .ad.moneda .y { font-size: 22px; }
+.ind .ad .x { color: #ff9d93; font-size: 20px; text-decoration: line-through; text-decoration-thickness: 2px; }
+.ind .ad .y { color: var(--andes); font-size: 28px; font-weight: 700; }
+.ind .delta { font: 600 12px var(--mono); color: var(--oro); }
+/* Beneficio */
+.ecuacion { display: flex; align-items: stretch; gap: 10px; }
+.termino { flex: 1; padding: 16px; border-radius: 14px; background: var(--panel); border: 1px solid var(--linea); display: flex; flex-direction: column; gap: 6px; }
+.termino .valor { font: 700 30px var(--display); }
+.termino.t1 .valor { color: var(--andes); } .termino.t2 .valor { color: var(--cielo); } .termino.t3 .valor { color: var(--cobre); } .termino.t4 .valor { color: #ff9d93; }
+.termino.total { background: linear-gradient(135deg, rgba(60, 207, 142, .2), rgba(90, 169, 255, .15)); border-color: var(--andes); }
+.termino.total .valor { color: var(--oro); font-size: 36px; }
+.op { align-self: center; font: 700 28px var(--display); color: var(--suave); }
+.apilada { height: 30px; display: flex; border-radius: 10px; overflow: hidden; }
+.apilada span { height: 100%; width: 0; transition: width 1.2s cubic-bezier(.2,.8,.2,1); }
+/* Recuperación */
+.recupera { display: grid; grid-template-columns: 1.05fr 1fr; gap: 26px; align-items: start; }
+.gigante { font: 700 150px/0.9 var(--display); color: var(--oro); letter-spacing: -.04em; }
+.gigante small { font-size: 36px; color: var(--tinta); letter-spacing: 0; }
+.escenarios { display: grid; gap: 10px; }
+.escenario-f { display: grid; grid-template-columns: 96px 1fr 84px; gap: 10px; align-items: center; font-size: 14px; }
+.escenario-f .b { height: 22px; border-radius: 6px; background: rgba(255,255,255,.06); overflow: hidden; }
+.escenario-f .b span { display: block; height: 100%; width: 0; transition: width 1s; background: var(--cielo); }
+.escenario-f.esp .b span { background: var(--andes); }
+/* Arquitectura */
+.arq { position: relative; flex: 1; }
+.arq svg { width: 100%; height: 100%; }
+.paquete { offset-rotate: 0deg; }
+/* Seguridad */
+.controles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.control { padding: 14px 16px; border-radius: 14px; background: var(--panel); border: 1px solid var(--linea); }
+.control h3 { margin: 0 0 4px; font: 600 16px var(--display); color: var(--andes); }
+.control p { margin: 0; font-size: 13.5px; color: var(--suave); }
+.ley { padding: 14px 18px; border-radius: 14px; border: 1px solid var(--cobre); background: rgba(242, 153, 74, .08); font-size: 15px; }
+/* TCO */
+.tco { display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; flex: 1; min-height: 0; }
+.tco svg { width: 100%; height: 100%; }
+.tco .linea-tco { fill: none; stroke-width: 2.2; stroke-dasharray: 3000; stroke-dashoffset: 3000; transition: stroke-dashoffset 2.2s ease; }
+.tco .visto .linea-tco, body.pdf .tco .linea-tco { stroke-dashoffset: 0; }
+table.t.compacta td, table.t.compacta th { padding: 6px 8px; font-size: 12.5px; }
+/* Matriz */
+.matriz td.c { text-align: center; font: 700 16px var(--texto); }
+.matriz .v2 { color: var(--andes); } .matriz .v1 { color: var(--oro); } .matriz .v0 { color: var(--alerta); }
+.matriz th.op-col { font: 600 11px var(--mono); text-align: center; }
+.matriz tr.nos td.c { background: rgba(60, 207, 142, .06); }
+/* Cuándo sí / no */
+.cuando { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.cuando article { padding: 12px 14px; border-radius: 12px; background: var(--panel); border: 1px solid var(--linea); font-size: 13px; }
+.cuando h3 { margin: 0 0 6px; font: 600 15px var(--display); }
+.cuando p { margin: 4px 0; color: var(--suave); } .cuando .si { color: var(--andes); font-weight: 700; } .cuando .no { color: var(--alerta); font-weight: 700; }
+.arbol { display: grid; grid-template-columns: auto auto auto; justify-content: start; align-items: center; gap: 8px 12px; font-size: 14px; }
+.arbol .sangria { grid-column: 1; justify-self: center; }
+.nodo { padding: 10px 14px; border-radius: 12px; border: 1px solid var(--linea); background: var(--panel2); }
+.nodo.q { border-color: var(--cielo); } .nodo.fin { border-color: var(--andes); background: rgba(60, 207, 142, .12); }
+.nodo.fin2 { border-color: var(--suave); }
+.arbol .fl { color: var(--suave); font: 600 12px var(--mono); }
+/* Cierre */
+.cierre-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.cierre-grid article { padding: 18px; border-radius: 16px; background: var(--panel); border: 1px solid var(--linea); }
+.cierre-grid .pts { font: 700 13px var(--mono); color: var(--noche); background: var(--andes); border-radius: 6px; padding: 3px 8px; }
+.cierre-grid h3 { margin: 10px 0 6px; font: 700 20px var(--display); }
+.cierre-grid p { margin: 0; color: var(--suave); font-size: 14px; }
+.cierre-grid .cifra { font: 700 34px var(--display); color: var(--oro); display: block; margin-top: 10px; }
+.lema { font: 700 44px/1.05 var(--display); }
+.lema span { color: var(--andes); }
+</style>
+<div class="marco"><main class="escenario" id="escenario" aria-live="polite">
+
+<!-- 1 · Portada -->
+<section class="lamina portada" aria-label="Portada">
+  <svg class="andes" viewBox="0 0 1280 720" aria-hidden="true">
+    <defs><linearGradient id="cerro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3a4a"/><stop offset="1" stop-color="#0a151d"/></linearGradient></defs>
+    <g transform="translate(0 210)">
+    <path d="M0 470 L120 360 L210 420 L330 250 L430 380 L540 300 L640 410 L760 230 L860 350 L960 280 L1080 390 L1180 300 L1280 360 L1280 720 L0 720 Z" fill="url(#cerro)" opacity=".9"/>
+    <path d="M330 250 L360 285 L345 282 L330 300 L318 280 Z M760 230 L792 268 L776 265 L760 282 L746 262 Z" fill="#eaf1ec" opacity=".55"/>
+    <path id="ruta" d="M140 420 C 330 330, 520 470, 700 360 S 1000 250, 1130 300" fill="none" stroke="#3ccf8e" stroke-width="3" class="ruta-bus anim" opacity=".85"/>
+    <circle cx="140" cy="420" r="7" fill="#5aa9ff"/><text x="120" y="450" fill="#9db3ab" font-family="JetBrains Mono, monospace" font-size="14">Lima</text>
+    <circle cx="1130" cy="300" r="9" fill="#f2994a"/><text x="1098" y="282" fill="#ffd28a" font-family="JetBrains Mono, monospace" font-size="14">Cusco</text>
+    <g class="anim"><rect x="-17" y="-11" width="34" height="22" rx="5" fill="#3ccf8e"/><rect x="-12" y="-7" width="8" height="6" fill="#0a151d"/><rect x="-1" y="-7" width="8" height="6" fill="#0a151d"/><circle cx="-9" cy="11" r="3.5" fill="#0a151d"/><circle cx="9" cy="11" r="3.5" fill="#0a151d"/>
+      <animateMotion dur="9s" repeatCount="indefinite" rotate="auto"><mpath href="#ruta"/></animateMotion></g>
+    </g>
+    <g class="anim" opacity=".9"><path d="M0 -4 L22 0 L0 4 L4 0 Z M6 -1 L10 -10 L13 -1 Z M6 1 L10 10 L13 1 Z" fill="#ffd28a"/>
+      <animateMotion dur="14s" repeatCount="indefinite" rotate="auto" path="M720 150 C 900 70, 1100 170, 1360 80"/></g>
+  </svg>
+  <p class="etiqueta">Grupo 15 · Sistemas de Información Gerencial · Evaluación final</p>
+  <h1>Viaje a <span>Cusco</span></h1>
+  <p class="sub">Un solo sistema para el pasaje de bus, el estacionamiento del aeropuerto y el cliente.</p>
+  <div class="integrantes">
+    <div><strong>Pérez Huamani, Julius Axl Nicolai</strong>TransAndino · pasajes</div>
+    <div><strong>Mueras Villanueva, Jefferson Percy</strong>Aeropuerto del Cusco · estacionamiento</div>
+  </div>
+</section>
+
+<!-- 2 · El reto -->
+<section class="lamina" aria-label="El reto">
+  <p class="etiqueta">El reto del negocio</p>
+  <h2>Dos empresas atienden al <em>mismo viajero</em>, pero no se hablan</h2>
+  <div class="islas">
+    <div class="isla ta" data-paso="1"><h3>TransAndino</h3><p>Vende pasajes a Cusco por WhatsApp y en agencia.</p><p>Anota en cuaderno; no sabe si el cliente llega en auto.</p></div>
+    <div class="brecha" data-paso="2"><span class="rayo">⚡</span>sin datos compartidos</div>
+    <div class="isla ae" data-paso="1"><h3>Aeropuerto del Cusco</h3><p>Reserva estacionamiento por teléfono.</p><p>No sabe qué buses llegan ni a qué hora.</p></div>
+  </div>
+  <p class="bajada" data-paso="3">Objetivos de negocio del SI que perseguimos (Laudon, cap. 1):</p>
+  <div class="objetivos" data-paso="3">
+    <div class="objetivo si"><strong>Excelencia operacional</strong>menos tiempo y errores</div>
+    <div class="objetivo"><strong>Nuevos productos</strong>servicios nuevos</div>
+    <div class="objetivo si"><strong>Intimidad con clientes</strong>CRM, puntos, reseñas</div>
+    <div class="objetivo si"><strong>Mejores decisiones</strong>indicadores en vivo</div>
+    <div class="objetivo"><strong>Ventaja competitiva</strong>viaje integrado</div>
+    <div class="objetivo"><strong>Supervivencia</strong>operar sin TI</div>
+  </div>
+</section>
+
+<!-- 3 · Proceso antes -->
+<section class="lamina" aria-label="Proceso antes">
+  <p class="etiqueta cobre"><b>Criterio 3 · 6 pts</b> Proceso de negocio · ANTES</p>
+  <h2>Antes: WhatsApp, llamadas y un cuaderno en cada empresa</h2>
+  <div class="carriles">
+    <div class="carril"><b>Cliente</b><div class="pasos">
+      <div class="paso-caja" style="left:10px" data-paso="1">① Pide su pasaje por WhatsApp</div>
+      <div class="paso-caja" style="left:340px" data-paso="3">③ Llama al aeropuerto para el estacionamiento</div>
+      <div class="paso-caja error" style="left:835px" data-paso="6">⑥ Llega: su espacio no está listo o la placa está mal</div></div></div>
+    <div class="carril"><b>Vendedor TransAndino</b><div class="pasos">
+      <div class="paso-caja error" style="left:175px" data-paso="2">② Anota a mano en el cuaderno y cobra</div></div></div>
+    <div class="carril"><b>Empleado del aeropuerto</b><div class="pasos">
+      <div class="paso-caja error" style="left:505px" data-paso="4">④ Escribe placa y hora de llegada «a ojo»</div>
+      <div class="paso-caja error" style="left:670px" data-paso="5">⑤ No sabe qué buses llegan: prepara tarde</div></div></div>
+  </div>
+  <div class="reloj" data-paso="7">
+    <div class="caja malo"><strong>12 min</strong> por operación</div>
+    <div class="caja malo"><strong>6 %</strong> de reservas con error</div>
+    <div class="caja malo"><strong>0</strong> registro de quién hizo qué</div>
+  </div>
+</section>
+
+<!-- 4 · Proceso después -->
+<section class="lamina" aria-label="Proceso después">
+  <p class="etiqueta cobre"><b>Criterio 3 · 6 pts</b> Proceso de negocio · DESPUÉS</p>
+  <h2>Después: el pasaje <em>arrastra</em> los datos al estacionamiento</h2>
+  <div class="carriles">
+    <div class="carril"><b>Cliente</b><div class="pasos">
+      <div class="paso-caja ok" style="left:10px" data-paso="1">① Compra en la web: ruta, asiento, cupón</div>
+      <div class="paso-caja ok" style="left:505px" data-paso="4">④ Confirma su estacionamiento en 1 clic</div></div></div>
+    <div class="carril"><b>Sistema</b><div class="pasos">
+      <div class="paso-caja sis" style="left:175px" data-paso="2">② Precio en el servidor y pago en línea</div>
+      <div class="paso-caja sis" style="left:340px" data-paso="3">③ F1: fecha y hora de llegada ya llenas</div></div></div>
+    <div class="carril"><b>Personal (TransAndino y aeropuerto)</b><div class="pasos">
+      <div class="paso-caja ok" style="left:670px" data-paso="5">⑤ F3: ve los buses que llegan y prepara el espacio</div>
+      <div class="paso-caja ok" style="left:835px" data-paso="6">⑥ Garita lee el QR; aviso en vivo al cliente</div></div></div>
+  </div>
+  <div class="reloj" data-paso="7">
+    <div class="caja bueno"><strong>2 min</strong> por operación</div>
+    <div class="caja bueno"><strong>1 %</strong> de reservas con error</div>
+    <div class="caja bueno"><strong>100 %</strong> trazable (bitácora)</div>
+  </div>
+  <p class="pie-fuente">Rediseño del proceso (Laudon, cap. 13): no solo se automatiza, se elimina la doble digitación.</p>
+</section>
+
+<!-- 5 · Cambios por rol -->
+<section class="lamina" aria-label="Cambios por rol">
+  <p class="etiqueta cobre"><b>Criterio 3 · 6 pts</b> Cambios por rol</p>
+  <h2>Qué cambia para cada persona</h2>
+  <table class="t" data-paso="1">
+    <thead><tr><th>Rol</th><th>Antes</th><th>Después</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Cliente</strong></td><td class="antes">Escribe, llama y repite sus datos dos veces</td><td class="despues">Compra y reserva en un solo flujo; ve todo en «Mis viajes»; suma puntos</td></tr>
+      <tr><td><strong>Vendedor TransAndino</strong></td><td class="antes">Anota en cuaderno y calcula el precio a mano</td><td class="despues">Venta presencial en la app; el precio lo calcula el servidor</td></tr>
+      <tr><td><strong>Admin TransAndino</strong></td><td class="antes">Cambia precios avisando por WhatsApp</td><td class="despues">Rutas y precios, ocupación por viaje, reserva espacio para buses (F2)</td></tr>
+      <tr><td><strong>Empleado del aeropuerto</strong></td><td class="antes">Copia placas y horas; prepara a ciegas</td><td class="despues">Llegadas esperadas (F3), tablero para arrastrar, garita con QR</td></tr>
+      <tr><td><strong>Cajero</strong></td><td class="antes">Cuenta el efectivo sin registro</td><td class="despues">Caja con fondo inicial, vuelto calculado y arqueo</td></tr>
+      <tr><td><strong>Gerencia</strong></td><td class="antes">Decide por intuición</td><td class="despues">CRM, reseñas, reportes y «Indicadores del negocio» en vivo</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 6 · Medición -->
+<section class="lamina" aria-label="Medición de tiempo y errores">
+  <p class="etiqueta cobre"><b>Criterio 3 · 6 pts</b> Medición de tiempo y errores</p>
+  <h2>Medimos el tiempo y los errores, antes y después</h2>
+  <div class="medidas" id="medidas"></div>
+  <p class="bajada" data-paso="2">Errores que el sistema ya <strong>no permite</strong> (cada uno probado en Postman: 115 pruebas, 0 fallas):</p>
+  <div class="bloqueos" data-paso="2">
+    <div class="bloqueo"><b>409</b>Vender dos veces el mismo asiento</div>
+    <div class="bloqueo"><b>409</b>Cobrar dos veces el mismo pago</div>
+    <div class="bloqueo"><b>409</b>Preparar un espacio que no se pagó</div>
+    <div class="bloqueo"><b>400</b>Placa con formato inválido</div>
+  </div>
+</section>
+
+<!-- 7 · La app -->
+<section class="lamina" aria-label="La aplicación">
+  <p class="etiqueta">La solución funcionando · ex-final-two.vercel.app</p>
+  <h2>Lo que ve cada usuario</h2>
+  <div class="capturas">
+    <figure class="captura grande" data-paso="1"><img src="img/compra.jpg" alt="Comprar pasaje con carrusel de destinos"><figcaption><b>Comprar pasaje</b> · calendario, mapa de asientos, cupón e ida y vuelta</figcaption></figure>
+    <figure class="captura" data-paso="2"><img src="img/mis-viajes.jpg" alt="Mis viajes"><figcaption><b>F1 · Mis viajes</b> · pasaje + estacionamiento juntos</figcaption></figure>
+    <figure class="captura" data-paso="2"><img src="img/tablero.jpg" alt="Tablero de reservas"><figcaption><b>Tablero</b> · arrastrar al siguiente estado</figcaption></figure>
+    <figure class="captura" data-paso="3"><img src="img/panel.jpg" alt="Panel del día"><figcaption><b>Panel del día</b> · personal</figcaption></figure>
+    <figure class="captura" data-paso="3"><img src="img/negocio.jpg" alt="Indicadores del negocio"><figcaption><b>Indicadores del negocio</b> · gerencia</figcaption></figure>
+  </div>
+</section>
+<!-- 8 · Indicadores -->
+<section class="lamina" aria-label="Indicadores">
+  <p class="etiqueta cielo"><b>Criterio 2 · 7 pts</b> Sustento de negocio · indicadores</p>
+  <h2>Cinco indicadores con fórmula, <em>antes y meta</em></h2>
+  <div class="indicadores" id="indicadores"></div>
+  <p class="bajada" data-paso="6">En la app, «Indicadores del negocio» mide en vivo desde la base de datos: ticket promedio, venta cruzada, satisfacción (estrellas), ocupación del bus y cancelaciones.</p>
+</section>
+
+<!-- 9 · Beneficio mensual -->
+<section class="lamina" aria-label="Beneficio mensual">
+  <p class="etiqueta cielo"><b>Criterio 2 · 7 pts</b> De dónde sale el ahorro</p>
+  <h2>Cada mes el sistema deja <em id="neto-titulo"></em></h2>
+  <div class="ecuacion" id="ecuacion"></div>
+  <div class="apilada" data-paso="6" id="apilada"></div>
+  <p class="bajada" data-paso="6">Supuestos del grupo: 600 pasajes y 250 reservas al mes, S/ 8 por hora de trabajo, S/ 30 por cada error corregido, 70 % de margen en el estacionamiento. En la app se cambian con un simulador y todo se recalcula.</p>
+</section>
+
+<!-- 10 · Recuperación -->
+<section class="lamina" aria-label="Recuperación de la inversión">
+  <p class="etiqueta cielo"><b>Criterio 2 · 7 pts</b> Retorno</p>
+  <h2>¿En cuántos meses se paga?</h2>
+  <div class="recupera">
+    <div class="col">
+      <div class="gigante" data-paso="1"><span id="meses">0</span> <small>meses</small></div>
+      <code data-paso="1" id="formula-rec"></code>
+      <p class="bajada" data-paso="2" id="inversion-txt"></p>
+    </div>
+    <div class="col">
+      <div class="caja" data-paso="3"><p class="etiqueta">Sensibilidad · ¿y si ahorramos menos?</p><div class="escenarios" id="escenarios"></div></div>
+      <svg viewBox="0 0 520 170" data-paso="4" id="curva-rec" aria-label="Beneficio acumulado menos inversión, mes a mes"></svg>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · Arquitectura -->
+<section class="lamina" aria-label="Arquitectura">
+  <p class="etiqueta"><b>Criterio 1 · 3 pts</b> Sustento técnico · arquitectura</p>
+  <h2>React pide, la API decide y PostgreSQL guarda</h2>
+  <div class="arq" data-paso="1">
+    <svg viewBox="0 0 1140 430" role="img" aria-label="Arquitectura: React en Vercel, API Node en Render, PostgreSQL en Neon">
+      <defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9db3ab"/></marker></defs>
+      <g font-family="Inter, sans-serif">
+        <rect x="10" y="120" width="250" height="150" rx="16" fill="#112330" stroke="#3ccf8e" stroke-width="2"/>
+        <text x="30" y="156" fill="#eaf1ec" font-size="22" font-weight="700" font-family="Space Grotesk, Inter, sans-serif">Navegador</text>
+        <text x="30" y="184" fill="#3ccf8e" font-size="15">React 19 + Vite</text><text x="30" y="208" fill="#9db3ab" font-size="14">publicado en Vercel</text><text x="30" y="232" fill="#9db3ab" font-size="14">token JWT por sesión</text><text x="30" y="256" fill="#9db3ab" font-size="14">Socket.IO (avisos en vivo)</text>
+        <rect x="400" y="20" width="340" height="390" rx="16" fill="#112330" stroke="#5aa9ff" stroke-width="2"/>
+        <text x="420" y="54" fill="#eaf1ec" font-size="22" font-weight="700" font-family="Space Grotesk, Inter, sans-serif">API · Node + Express</text>
+        <text x="420" y="78" fill="#5aa9ff" font-size="14">Render · 73 operaciones</text>
+        <g font-size="14" fill="#eaf1ec">
+          <rect x="420" y="96" width="300" height="40" rx="8" fill="#16303f"/><text x="436" y="121">routes/ · ¿qué URL existe?</text>
+          <rect x="420" y="144" width="300" height="40" rx="8" fill="#16303f"/><text x="436" y="169">middlewares/ · token y rol (401 / 403)</text>
+          <rect x="420" y="192" width="300" height="40" rx="8" fill="#16303f"/><text x="436" y="217">controllers/ · recibe y responde</text>
+          <rect x="420" y="240" width="300" height="40" rx="8" fill="rgba(242,153,74,.18)" stroke="#f2994a"/><text x="436" y="265">services/ · reglas: precio, estados</text>
+          <rect x="420" y="288" width="300" height="40" rx="8" fill="#16303f"/><text x="436" y="313">repositories/ · solo SQL ($1, $2)</text>
+          <rect x="420" y="336" width="300" height="40" rx="8" fill="#16303f"/><text x="436" y="361">errorHandler · mensajes claros</text>
+        </g>
+        <rect x="880" y="120" width="250" height="150" rx="16" fill="#112330" stroke="#f2994a" stroke-width="2"/>
+        <text x="900" y="156" fill="#eaf1ec" font-size="22" font-weight="700" font-family="Space Grotesk, Inter, sans-serif">PostgreSQL</text>
+        <text x="900" y="184" fill="#f2994a" font-size="15">en Neon (nube)</text><text x="900" y="208" fill="#9db3ab" font-size="14">16 tablas · una sola base</text><text x="900" y="232" fill="#9db3ab" font-size="14">transacciones y FOR UPDATE</text><text x="900" y="256" fill="#9db3ab" font-size="14">datos nuestros, exportables</text>
+        <path id="ida" d="M260 175 H400" stroke="#9db3ab" stroke-width="2" fill="none" marker-end="url(#fl)"/>
+        <path d="M740 175 H880" stroke="#9db3ab" stroke-width="2" fill="none" marker-end="url(#fl)"/>
+        <path d="M880 225 H740" stroke="#9db3ab" stroke-width="2" stroke-dasharray="6 6" fill="none" marker-end="url(#fl)"/>
+        <path d="M400 225 H260" stroke="#9db3ab" stroke-width="2" stroke-dasharray="6 6" fill="none" marker-end="url(#fl)"/>
+        <text x="268" y="165" fill="#9db3ab" font-size="13" font-family="JetBrains Mono, monospace">HTTPS + JWT</text>
+        <text x="750" y="165" fill="#9db3ab" font-size="13" font-family="JetBrains Mono, monospace">SQL</text>
+        <text x="274" y="248" fill="#9db3ab" font-size="13" font-family="JetBrains Mono, monospace">JSON 201</text>
+        <circle r="8" fill="#ffd28a" class="anim"><animateMotion dur="3.2s" repeatCount="indefinite" path="M260 175 H880 M880 225 H260" keyPoints="0;1" keyTimes="0;1"/></circle>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<!-- 12 · Control de datos y seguridad -->
+<section class="lamina" aria-label="Control de datos">
+  <p class="etiqueta"><b>Criterio 1 · 3 pts</b> Control de los datos y seguridad</p>
+  <h2>Los datos son nuestros, y los cuidamos</h2>
+  <div class="controles">
+    <div class="control" data-paso="1"><h3>Base propia</h3><p>Una sola base PostgreSQL con los datos de las 2 empresas; se consulta con SQL y se exporta cuando queramos.</p></div>
+    <div class="control" data-paso="1"><h3>Roles por app</h3><p>Token JWT de 8 h; cada ruta revisa el rol (cliente, empleado, administrador) y responde 401 o 403.</p></div>
+    <div class="control" data-paso="2"><h3>Contraseñas cifradas</h3><p>bcrypt: nadie, ni el administrador, puede leerlas.</p></div>
+    <div class="control" data-paso="2"><h3>Sin inyección SQL</h3><p>Todas las consultas con parámetros $1, $2; el precio se calcula en el servidor.</p></div>
+    <div class="control" data-paso="3"><h3>Transacciones</h3><p>Pagos y cambios de estado: se guarda todo o nada; nadie vende el mismo asiento a la vez.</p></div>
+    <div class="control" data-paso="3"><h3>Claves fuera de GitHub</h3><p>La conexión a Neon y el secreto JWT viven solo en las variables de Render.</p></div>
+  </div>
+  <div class="ley" data-paso="4"><strong>Ley 29733 de protección de datos personales:</strong> guardamos solo lo necesario (DNI, celular opcional), con acceso por rol y una bitácora de quién cambió qué. En un enlatado, los datos viven en el servidor del proveedor y siguen sus términos.</div>
+</section>
+
+<!-- 13 · TCO -->
+<section class="lamina" aria-label="Costo total a 3 años">
+  <p class="etiqueta"><b>Criterio 1 · 3 pts</b> Costo total de propiedad (TCO) a 3 años</p>
+  <h2>No comparamos el primer mes: comparamos <em>36 meses</em></h2>
+  <div class="tco">
+    <div class="caja" data-paso="1"><svg id="grafico-tco" viewBox="0 0 640 400" role="img" aria-label="Costo acumulado de cada opción en 36 meses"></svg></div>
+    <div class="col" data-paso="2"><table class="t compacta" id="tabla-tco"></table>
+      <p class="bajada" style="font-size:13px">TCO = inversión inicial + 36 × (mensualidad + comisiones). Precios de referencia aproximados, US$ 1 = S/ 3.75. Neto = TCO − beneficio que cada opción logra.</p></div>
+  </div>
+</section>
+
+<!-- 14 · Matriz -->
+<section class="lamina" aria-label="Comparación con plataformas">
+  <p class="etiqueta cobre"><b>Criterio 4 · 4 pts</b> Comparación con plataformas</p>
+  <h2>Seis opciones frente a ocho criterios</h2>
+  <table class="t matriz" id="matriz" data-paso="1"></table>
+  <p class="bajada" data-paso="2">Nuestro sistema pierde en dos criterios: tarda más en lanzarse y necesita alguien que lo mantenga. Lo decimos porque es la razón para elegir un enlatado.</p>
+</section>
+
+<!-- 15 · Cuándo sí / no -->
+<section class="lamina" aria-label="Cuándo conviene cada opción">
+  <p class="etiqueta cobre"><b>Criterio 4 · 4 pts</b> Cuándo sí y cuándo no</p>
+  <h2>No siempre conviene lo hecho a medida</h2>
+  <div class="arbol" data-paso="1">
+    <span class="nodo q">¿Tu proceso es estándar (catálogo simple, sin integraciones)?</span><span class="fl">sí →</span><span class="nodo fin2">Enlatado: Shopify, Wix, boletería SaaS</span>
+    <span class="fl sangria">no ↓</span><span></span><span></span>
+    <span class="nodo q">¿Integras dos empresas o pagarías comisión por cada venta?</span><span class="fl">sí →</span><span class="nodo fin">A medida ✓ (nuestro caso)</span>
+  </div>
+  <div class="cuando" id="cuando"></div>
+</section>
+
+<!-- 16 · Cierre -->
+<section class="lamina" aria-label="Cierre">
+  <p class="etiqueta">Conclusión</p>
+  <p class="lema" data-paso="1">No lo supusimos: <span>lo medimos.</span></p>
+  <div class="cierre-grid" id="cierre"></div>
+  <p class="bajada" data-paso="3">Viaje a Cusco: un pasaje, un estacionamiento y un cliente, en un solo sistema. Gracias.</p>
+</section>
+
+</main></div>
+<nav class="barra" aria-label="Controles de la presentación">
+  <button type="button" id="b-ant" aria-label="Anterior">←</button>
+  <button type="button" id="b-sig" aria-label="Siguiente">→</button>
+  <button type="button" id="b-auto" aria-pressed="false">▶ Reproducir</button>
+  <span id="contador">1 / 16</span>
+  <span class="progreso"><span id="progreso"></span></span>
+  <span class="ayuda">← → avanzar · P reproducir · F pantalla completa</span>
+  <button type="button" id="b-full">⛶</button>
+</nav>
+<script>
+// Datos del caso de negocio: generados con app_web_react/src/negocio/casoNegocio.js (mismas cifras que la app)
+const DATOS = {"supuestos":{"pasajesMes":600,"reservasMes":250,"pasajePromedio":70,"reservaPromedio":45,"aCusco":0.6,"costoHora":8,"minutosAntes":12,"minutosDespues":2,"erroresAntes":0.06,"erroresDespues":0.01,"costoError":30,"ventaCruzadaAntes":0.05,"ventaCruzadaDespues":0.2,"margenEstacionamiento":0.7,"horasDesarrollo":320,"costoHoraDesarrollo":25,"hostingMes":172,"mantenimientoHorasMes":10,"dominioAnual":60},"indicadores":[{"id":"tiempo","nombre":"Tiempo por operación","formula":"minutos de trabajo ÷ operaciones","antes":12,"despues":2,"unidad":"min","mejor":"menos","viajerosCusco":360,"horasAhorradas":141.7},{"id":"errores","nombre":"% de reservas con error","formula":"reservas con error ÷ reservas","antes":6,"despues":1,"unidad":"%","mejor":"menos","viajerosCusco":360,"horasAhorradas":141.7},{"id":"cruzada","nombre":"Venta cruzada","formula":"reservas enlazadas ÷ pasajeros a Cusco","antes":5,"despues":20,"unidad":"%","mejor":"mas","viajerosCusco":360,"horasAhorradas":141.7},{"id":"ticket","nombre":"Ticket promedio por viajero","formula":"ventas (pasaje + estacionamiento) ÷ viajeros","antes":71.35,"despues":75.4,"unidad":"S/","mejor":"mas","viajerosCusco":360,"horasAhorradas":141.7},{"id":"horas","nombre":"Horas de trabajo al mes","formula":"operaciones × minutos ÷ 60","antes":170,"despues":28.3,"unidad":"h","mejor":"menos","viajerosCusco":360,"horasAhorradas":141.7}],"beneficios":{"horasAhorradas":141.7,"tiempo":1133.33,"errores":375,"reservasNuevas":54,"ventaCruzada":1701,"bruto":3209.33,"operacion":427,"neto":2782.33},"inversion":8000,"meses":2.9,"sensibilidad":[{"escenario":"Pesimista","factor":0.5,"meses":6.8},{"escenario":"Esperado","factor":1,"meses":2.9},{"escenario":"Optimista","factor":1.3,"meses":2.1}],"plataformas":[{"id":"medida","nombre":"A medida (nuestro sistema)","inicial":8000,"mes":427,"comision":0,"cubreIntegracion":1,"mensual":427,"tco3":23372,"beneficio3":115536,"neto3":-92164},{"id":"shopify","nombre":"Shopify + app de reservas","inicial":3000,"mes":258.75,"comision":0.02,"cubreIntegracion":0.3,"mensual":1323.75,"tco3":50655,"beneficio3":34661,"neto3":15994},{"id":"woo","nombre":"WordPress + WooCommerce","inicial":3500,"mes":283.75,"comision":0,"cubreIntegracion":0.5,"mensual":283.75,"tco3":13715,"beneficio3":57768,"neto3":-44053},{"id":"wix","nombre":"Wix (plan Business)","inicial":1500,"mes":195,"comision":0,"cubreIntegracion":0.2,"mensual":195,"tco3":8520,"beneficio3":23107,"neto3":-14587},{"id":"boleteria","nombre":"SaaS de boletería de buses","inicial":0,"mes":0,"comision":0.08,"base":"pasajes","cubreIntegracion":0.15,"mensual":3360,"tco3":120960,"beneficio3":17330,"neto3":103630},{"id":"odoo","nombre":"ERP Odoo (6 usuarios)","inicial":15000,"mes":697.5,"comision":0,"cubreIntegracion":0.8,"mensual":697.5,"tco3":40110,"beneficio3":92429,"neto3":-52319}],"acumulado":[{"mes":0,"medida":8000,"shopify":3000,"woo":3500,"wix":1500,"boleteria":0,"odoo":15000},{"mes":1,"medida":8427,"shopify":4324,"woo":3784,"wix":1695,"boleteria":3360,"odoo":15698},{"mes":2,"medida":8854,"shopify":5648,"woo":4068,"wix":1890,"boleteria":6720,"odoo":16395},{"mes":3,"medida":9281,"shopify":6971,"woo":4351,"wix":2085,"boleteria":10080,"odoo":17093},{"mes":4,"medida":9708,"shopify":8295,"woo":4635,"wix":2280,"boleteria":13440,"odoo":17790},{"mes":5,"medida":10135,"shopify":9619,"woo":4919,"wix":2475,"boleteria":16800,"odoo":18488},{"mes":6,"medida":10562,"shopify":10943,"woo":5203,"wix":2670,"boleteria":20160,"odoo":19185},{"mes":7,"medida":10989,"shopify":12266,"woo":5486,"wix":2865,"boleteria":23520,"odoo":19883},{"mes":8,"medida":11416,"shopify":13590,"woo":5770,"wix":3060,"boleteria":26880,"odoo":20580},{"mes":9,"medida":11843,"shopify":14914,"woo":6054,"wix":3255,"boleteria":30240,"odoo":21278},{"mes":10,"medida":12270,"shopify":16238,"woo":6338,"wix":3450,"boleteria":33600,"odoo":21975},{"mes":11,"medida":12697,"shopify":17561,"woo":6621,"wix":3645,"boleteria":36960,"odoo":22673},{"mes":12,"medida":13124,"shopify":18885,"woo":6905,"wix":3840,"boleteria":40320,"odoo":23370},{"mes":13,"medida":13551,"shopify":20209,"woo":7189,"wix":4035,"boleteria":43680,"odoo":24068},{"mes":14,"medida":13978,"shopify":21533,"woo":7473,"wix":4230,"boleteria":47040,"odoo":24765},{"mes":15,"medida":14405,"shopify":22856,"woo":7756,"wix":4425,"boleteria":50400,"odoo":25463},{"mes":16,"medida":14832,"shopify":24180,"woo":8040,"wix":4620,"boleteria":53760,"odoo":26160},{"mes":17,"medida":15259,"shopify":25504,"woo":8324,"wix":4815,"boleteria":57120,"odoo":26858},{"mes":18,"medida":15686,"shopify":26828,"woo":8608,"wix":5010,"boleteria":60480,"odoo":27555},{"mes":19,"medida":16113,"shopify":28151,"woo":8891,"wix":5205,"boleteria":63840,"odoo":28253},{"mes":20,"medida":16540,"shopify":29475,"woo":9175,"wix":5400,"boleteria":67200,"odoo":28950},{"mes":21,"medida":16967,"shopify":30799,"woo":9459,"wix":5595,"boleteria":70560,"odoo":29648},{"mes":22,"medida":17394,"shopify":32123,"woo":9743,"wix":5790,"boleteria":73920,"odoo":30345},{"mes":23,"medida":17821,"shopify":33446,"woo":10026,"wix":5985,"boleteria":77280,"odoo":31043},{"mes":24,"medida":18248,"shopify":34770,"woo":10310,"wix":6180,"boleteria":80640,"odoo":31740},{"mes":25,"medida":18675,"shopify":36094,"woo":10594,"wix":6375,"boleteria":84000,"odoo":32438},{"mes":26,"medida":19102,"shopify":37418,"woo":10878,"wix":6570,"boleteria":87360,"odoo":33135},{"mes":27,"medida":19529,"shopify":38741,"woo":11161,"wix":6765,"boleteria":90720,"odoo":33833},{"mes":28,"medida":19956,"shopify":40065,"woo":11445,"wix":6960,"boleteria":94080,"odoo":34530},{"mes":29,"medida":20383,"shopify":41389,"woo":11729,"wix":7155,"boleteria":97440,"odoo":35228},{"mes":30,"medida":20810,"shopify":42713,"woo":12013,"wix":7350,"boleteria":100800,"odoo":35925},{"mes":31,"medida":21237,"shopify":44036,"woo":12296,"wix":7545,"boleteria":104160,"odoo":36623},{"mes":32,"medida":21664,"shopify":45360,"woo":12580,"wix":7740,"boleteria":107520,"odoo":37320},{"mes":33,"medida":22091,"shopify":46684,"woo":12864,"wix":7935,"boleteria":110880,"odoo":38018},{"mes":34,"medida":22518,"shopify":48008,"woo":13148,"wix":8130,"boleteria":114240,"odoo":38715},{"mes":35,"medida":22945,"shopify":49331,"woo":13431,"wix":8325,"boleteria":117600,"odoo":39413},{"mes":36,"medida":23372,"shopify":50655,"woo":13715,"wix":8520,"boleteria":120960,"odoo":40110}],"cruce":[{"id":"shopify","nombre":"Shopify + app de reservas","mes":6},{"id":"woo","nombre":"WordPress + WooCommerce","mes":null},{"id":"wix","nombre":"Wix (plan Business)","mes":null},{"id":"boleteria","nombre":"SaaS de boletería de buses","mes":3},{"id":"odoo","nombre":"ERP Odoo (6 usuarios)","mes":0}],"criterios":["Une pasaje y estacionamiento","Datos propios","Sin comisión por venta","Mapa de asientos y estados","Rápido de lanzar","Sin equipo técnico","Crece sin pagar por usuario","Reportes a medida"],"comparacion":{"medida":{"notas":[1,1,1,1,0,0,1,1],"si":"Proceso propio (2 empresas integradas), comisiones que crecerían con las ventas, datos como ventaja.","no":"Catálogo simple, poco presupuesto o sin nadie que lo mantenga."},"shopify":{"notas":[0,0,0,0.5,1,1,0.5,0.5],"si":"Tienda de productos con envío; urgencia por vender en días.","no":"Asientos, horarios y dos empresas: necesita apps y paga comisión (sin Shopify Payments en Perú)."},"woo":{"notas":[0.5,1,1,0.5,0.5,0,1,0.5],"si":"Ya tienen WordPress y alguien que maneje plugins; contenido + ventas simples.","no":"Lógica propia (F1, F2, F3): depende de plugins de terceros que se rompen al actualizar."},"wix":{"notas":[0,0,1,0,1,1,0.5,0],"si":"Página informativa o reservas simples sin integración.","no":"Reglas de negocio, estados en orden y datos compartidos entre empresas."},"boleteria":{"notas":[0,0,0,1,1,1,0,0.5],"si":"Operador pequeño sin equipo técnico que solo vende pasajes.","no":"Comisión de ~8 % por pasaje para siempre y no cubre el estacionamiento."},"odoo":{"notas":[0.5,1,1,0.5,0,0,0,1],"si":"Empresa mediana que además necesita contabilidad, inventario y RR. HH.","no":"Pyme que usaría pocos módulos: paga licencias por usuario y especialistas."}}};
+const soles = (n) => 'S/ ' + Number(n).toLocaleString('es-PE', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+const soles2 = (n) => 'S/ ' + Number(n).toLocaleString('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const COLOR = { medida: '#3ccf8e', shopify: '#9bd36b', woo: '#c48ef2', wix: '#5aa9ff', boleteria: '#f2994a', odoo: '#ff7fa8' };
+const $ = (s) => document.querySelector(s);
+const pdf = location.hash === '#pdf';
+if (pdf) document.body.classList.add('pdf');
+const menos = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Contador que sube (0 → valor) cuando su paso aparece
+function contar(el, valor, fmt, ms = 1200) {
+  if (pdf || menos) { el.textContent = fmt(valor); return; }
+  const t0 = performance.now();
+  const paso = (t) => { const k = Math.min(1, (t - t0) / ms); el.textContent = fmt(valor * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(paso); };
+  requestAnimationFrame(paso);
+}
+
+// ----- Lámina 6: medidas antes / después -----
+const MEDIDAS = [['Tiempo por operación', 'min', 'tiempo'], ['% de reservas con error', '%', 'errores'], ['Horas de trabajo al mes', 'h', 'horas']];
+$('#medidas').innerHTML = MEDIDAS.map(([n, u, id], i) => {
+  const x = DATOS.indicadores.find((k) => k.id === id); const max = Math.max(x.antes, x.despues);
+  return `<div class="caja medida" data-paso="1" data-anim="barras"><h3>${n}</h3><code>${x.formula}</code>
+    <div class="linea"><span>Antes</span><span class="b"><span class="a" data-w="${(x.antes / max) * 100}"></span></span><strong>${x.antes} ${u}</strong></div>
+    <div class="linea"><span>Después</span><span class="b"><span class="d" data-w="${(x.despues / max) * 100}"></span></span><strong>${x.despues} ${u}</strong></div>
+    <p class="mejora">▼ ${Math.round((1 - x.despues / x.antes) * 100)} % menos</p></div>`;
+}).join('');
+
+// ----- Lámina 8: cinco indicadores -----
+$('#indicadores').innerHTML = DATOS.indicadores.map((x, i) => {
+  const f = (v) => (x.unidad === 'S/' ? soles2(v) : `${v} ${x.unidad}`);
+  const cambio = x.mejor === 'menos' ? `▼ ${Math.round((1 - x.despues / x.antes) * 100)} %` : `▲ ${Math.round((x.despues / x.antes - 1) * 100)} %`;
+  return `<article class="ind" data-paso="${i + 1}"><h3>${x.nombre}</h3><code>${x.formula}</code>
+    <div class="ad ${x.unidad === 'S/' ? 'moneda' : ''}"><span class="x">${f(x.antes)}</span><span class="y">${f(x.despues)}</span></div><span class="delta">${cambio} con el sistema</span></article>`;
+}).join('');
+
+// ----- Lámina 9: beneficio mensual -----
+const b = DATOS.beneficios, s = DATOS.supuestos;
+$('#neto-titulo').textContent = soles(b.neto) + ' netos';
+const terminos = [
+  ['t1', 'Tiempo ahorrado', b.tiempo, `${b.horasAhorradas} h × ${soles(s.costoHora)}`],
+  ['t2', 'Errores evitados', b.errores, `${s.reservasMes} × (6 % − 1 %) × ${soles(s.costoError)}`],
+  ['t3', 'Venta cruzada nueva', b.ventaCruzada, `${b.reservasNuevas} reservas × ${soles(s.reservaPromedio)} × 70 %`],
+  ['t4', 'Costo de operar', -b.operacion, 'hosting + mantenimiento'],
+];
+$('#ecuacion').innerHTML = terminos.map(([c, n, v, f], i) => `${i ? `<span class="op" data-paso="${i + 1}">${v < 0 ? '−' : '+'}</span>` : ''}<div class="termino ${c}" data-paso="${i + 1}"><span>${n}</span><span class="valor" data-valor="${Math.abs(v)}">S/ 0</span><code>${f}</code></div>`).join('')
+  + `<span class="op" data-paso="5">=</span><div class="termino total" data-paso="5"><span>Beneficio neto / mes</span><span class="valor" data-valor="${b.neto}">S/ 0</span><code>por mes</code></div>`;
+const total = b.tiempo + b.errores + b.ventaCruzada;
+$('#apilada').innerHTML = [['#3ccf8e', b.tiempo], ['#5aa9ff', b.errores], ['#f2994a', b.ventaCruzada]].map(([c, v]) => `<span style="background:${c}" data-w="${(v / total) * 100}"></span>`).join('');
+
+// ----- Lámina 10: recuperación -----
+$('#formula-rec').textContent = `recuperación = inversión ÷ beneficio neto = ${soles(DATOS.inversion)} ÷ ${soles(b.neto)}`;
+$('#inversion-txt').innerHTML = `Inversión: <strong>${s.horasDesarrollo} h × ${soles(s.costoHoraDesarrollo)} = ${soles(DATOS.inversion)}</strong>. Después, el hosting cuesta ${soles(s.hostingMes)} al mes (Render, Neon, Vercel).`;
+const maxEsc = Math.max(...DATOS.sensibilidad.map((e) => e.meses));
+$('#escenarios').innerHTML = DATOS.sensibilidad.map((e) => `<div class="escenario-f ${e.escenario === 'Esperado' ? 'esp' : ''}"><span>${e.escenario}<br><small class="mono">× ${e.factor}</small></span><span class="b"><span data-w="${(e.meses / maxEsc) * 100}"></span></span><strong>${e.meses} meses</strong></div>`).join('');
+(function curva() {
+  const W = 520, H = 170, m = { l: 46, r: 10, t: 12, b: 24 }, meses = 12;
+  const acum = (k) => -DATOS.inversion + k * b.neto;
+  const lo = acum(0), hi = acum(meses);
+  const X = (k) => m.l + (k / meses) * (W - m.l - m.r), Y = (v) => m.t + (1 - (v - lo) / (hi - lo)) * (H - m.t - m.b);
+  const puntos = Array.from({ length: meses + 1 }, (_, k) => `${X(k)},${Y(acum(k))}`).join(' ');
+  const cruce = DATOS.meses;
+  $('#curva-rec').innerHTML = `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="#24404f"/>
+    <text x="${m.l - 6}" y="${Y(0) + 4}" fill="#9db3ab" font-size="11" text-anchor="end" font-family="JetBrains Mono">S/ 0</text>
+    <text x="${m.l - 6}" y="${Y(lo) + 4}" fill="#ff9d93" font-size="11" text-anchor="end" font-family="JetBrains Mono">−${Math.round(DATOS.inversion / 1000)}k</text>
+    <text x="${m.l - 6}" y="${Y(hi) + 8}" fill="#3ccf8e" font-size="11" text-anchor="end" font-family="JetBrains Mono">+${Math.round(hi / 1000)}k</text>
+    ${Array.from({ length: meses + 1 }, (_, k) => k % 3 === 0 ? `<text x="${X(k)}" y="${H - 6}" fill="#9db3ab" font-size="11" text-anchor="middle" font-family="JetBrains Mono">${k}</text>` : '').join('')}
+    <polyline points="${puntos}" fill="none" stroke="#ffd28a" stroke-width="3" class="trazo" style="stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset 1.6s ease"/>
+    <line x1="${X(cruce)}" x2="${X(cruce)}" y1="${m.t}" y2="${H - m.b}" stroke="#3ccf8e" stroke-dasharray="4 4"/>
+    <text x="${X(cruce) + 6}" y="${m.t + 12}" fill="#3ccf8e" font-size="12" font-family="JetBrains Mono">mes ${cruce}: se recupera</text>
+    <text x="${m.l}" y="${m.t + 8}" fill="#9db3ab" font-size="11" font-family="JetBrains Mono">beneficio acumulado − inversión · eje: meses</text>`;
+})();
+
+// ----- Lámina 13: TCO -----
+(function tco() {
+  const W = 640, H = 400, m = { l: 62, r: 108, t: 16, b: 34 };
+  const filas = DATOS.acumulado, ids = DATOS.plataformas.map((p) => p.id);
+  const max = Math.max(...filas.flatMap((f) => ids.map((i) => f[i])));
+  const tope = Math.ceil(max / 20000) * 20000;
+  const X = (mes) => m.l + (mes / 36) * (W - m.l - m.r), Y = (v) => m.t + (1 - v / tope) * (H - m.t - m.b);
+  let svg = '';
+  for (let v = 0; v <= tope; v += 20000) svg += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#1b3342"/><text x="${m.l - 8}" y="${Y(v) + 4}" fill="#9db3ab" font-size="11" text-anchor="end" font-family="JetBrains Mono">${v ? `S/ ${v / 1000}k` : '0'}</text>`;
+  for (let mes = 0; mes <= 36; mes += 6) svg += `<text x="${X(mes)}" y="${H - 12}" fill="#9db3ab" font-size="11" text-anchor="middle" font-family="JetBrains Mono">${mes}</text>`;
+  svg += `<text x="${(m.l + W - m.r) / 2}" y="${H}" fill="#9db3ab" font-size="11" text-anchor="middle" font-family="JetBrains Mono">meses</text>`;
+  const ultimos = DATOS.plataformas.map((p) => ({ p, y: Y(filas[36][p.id]) })).sort((a, b) => a.y - b.y);
+  for (let i = 1; i < ultimos.length; i++) if (ultimos[i].y - ultimos[i - 1].y < 16) ultimos[i].y = ultimos[i - 1].y + 16;
+  DATOS.plataformas.forEach((p) => {
+    const d = filas.map((f, k) => `${k ? 'L' : 'M'}${X(f.mes).toFixed(1)} ${Y(f[p.id]).toFixed(1)}`).join(' ');
+    svg += `<path d="${d}" class="linea-tco" stroke="${COLOR[p.id]}" style="stroke-width:${p.id === 'medida' ? 4 : 2}"/>`;
+  });
+  ultimos.forEach(({ p, y }) => { svg += `<text x="${W - m.r + 8}" y="${y + 4}" fill="${COLOR[p.id]}" font-size="12" font-family="Inter" font-weight="${p.id === 'medida' ? 700 : 500}">${p.nombre.split(' (')[0].replace(' + app de reservas', '').replace('SaaS de boletería de buses', 'Boletería SaaS').replace(' + WooCommerce', '').replace('ERP Odoo', 'Odoo')}</text>`; });
+  $('#grafico-tco').innerHTML = svg;
+  const ordenadas = [...DATOS.plataformas].sort((a, b) => a.neto3 - b.neto3);
+  $('#tabla-tco').innerHTML = `<thead><tr><th>Opción</th><th>TCO 3 años</th><th>Neto</th></tr></thead><tbody>${ordenadas.map((p) => `<tr class="${p.id === 'medida' ? 'dest' : ''}"><td><span style="color:${COLOR[p.id]}">●</span> ${p.nombre}</td><td>${soles(p.tco3)}</td><td><strong>${soles(p.neto3)}</strong></td></tr>`).join('')}</tbody>`;
+})();
+
+// ----- Lámina 14: matriz -----
+(function matriz() {
+  const ps = DATOS.plataformas;
+  const nom = { medida: 'A medida', shopify: 'Shopify', woo: 'WordPress', wix: 'Wix', boleteria: 'Boletería SaaS', odoo: 'Odoo ERP' };
+  $('#matriz').innerHTML = `<thead><tr><th>Criterio</th>${ps.map((p) => `<th class="op-col">${nom[p.id]}</th>`).join('')}</tr></thead><tbody>`
+    + DATOS.criterios.map((c, i) => `<tr><td>${c}</td>${ps.map((p) => { const n = DATOS.comparacion[p.id].notas[i]; return `<td class="c v${n * 2}">${n === 1 ? '✓' : n === 0 ? '✗' : '½'}</td>`; }).join('')}</tr>`).join('')
+    + `<tr class="nos"><td><strong>Puntaje (de 8)</strong></td>${ps.map((p) => `<td class="c">${DATOS.comparacion[p.id].notas.reduce((a, b) => a + b, 0)}</td>`).join('')}</tr></tbody>`;
+  $('#cuando').innerHTML = ps.map((p, i) => `<article data-paso="${2 + Math.floor(i / 3)}" style="border-top:3px solid ${COLOR[p.id]}"><h3>${p.nombre}</h3><p><span class="si">Sí:</span> ${DATOS.comparacion[p.id].si}</p><p><span class="no">No:</span> ${DATOS.comparacion[p.id].no}</p></article>`).join('');
+})();
+
+// ----- Lámina 16: cierre -----
+$('#cierre').innerHTML = [
+  ['1 · Técnico', '3 pts', 'React + Node + PostgreSQL, datos propios y TCO a 3 años', soles(DATOS.plataformas.find((p) => p.id === 'medida').tco3)],
+  ['2 · Negocio', '7 pts', '5 indicadores con fórmula, metas y retorno', `${DATOS.meses} meses`],
+  ['3 · Procesos', '6 pts', 'Antes y después, 6 roles, tiempo y errores', '12 → 2 min'],
+  ['4 · Plataformas', '4 pts', '6 opciones, 8 criterios, cuándo sí y cuándo no', '6 opciones'],
+].map(([t, p, d, c], i) => `<article data-paso="2"><span class="pts">${p}</span><h3>${t}</h3><p>${d}</p><span class="cifra">${c}</span></article>`).join('');
+
+// ----- Navegación: láminas y pasos -----
+const laminas = [...document.querySelectorAll('.lamina')];
+let actual = 0, paso = 0, auto = null;
+const pasosDe = (i) => Math.max(0, ...[...laminas[i].querySelectorAll('[data-paso]')].map((e) => Number(e.dataset.paso)));
+function activarPaso(el) {
+  el.classList.add('visto');
+  el.querySelectorAll('[data-w]').forEach((x) => { x.style.width = x.dataset.w + '%'; });
+  if (el.dataset.w) el.style.width = el.dataset.w + '%';
+  el.querySelectorAll('[data-valor]').forEach((x) => contar(x, Number(x.dataset.valor), (n) => soles(n)));
+  el.querySelectorAll('.trazo').forEach((x) => { x.style.strokeDashoffset = 0; });
+  if (el.matches('.trazo')) el.style.strokeDashoffset = 0;
+  const g = el.querySelector('#meses') || (el.id === 'meses' ? el : null);
+  if (g) contar(g, DATOS.meses, (n) => n.toFixed(1), 1600);
+}
+function mostrar(i, p) {
+  actual = Math.max(0, Math.min(laminas.length - 1, i));
+  laminas.forEach((l, k) => l.classList.toggle('activa', k === actual));
+  const lam = laminas[actual];
+  paso = p;
+  lam.querySelectorAll('[data-paso]').forEach((e) => { const vis = Number(e.dataset.paso) <= paso; if (vis && !e.classList.contains('visto')) activarPaso(e); if (!vis) e.classList.remove('visto'); });
+  $('#contador').textContent = `${actual + 1} / ${laminas.length}`;
+  $('#progreso').style.width = `${((actual + 1) / laminas.length) * 100}%`;
+  try { history.replaceState(null, '', `#l${actual + 1}`); } catch {}
+}
+const siguiente = () => (paso < pasosDe(actual) ? mostrar(actual, paso + 1) : actual < laminas.length - 1 ? mostrar(actual + 1, 0) : null);
+const anterior = () => (paso > 0 ? mostrar(actual, paso - 1) : actual > 0 ? mostrar(actual - 1, pasosDe(actual - 1)) : null);
+function reproducir() {
+  if (auto) { clearInterval(auto); auto = null; $('#b-auto').textContent = '▶ Reproducir'; $('#b-auto').setAttribute('aria-pressed', 'false'); return; }
+  $('#b-auto').textContent = '❚❚ Pausa'; $('#b-auto').setAttribute('aria-pressed', 'true');
+  auto = setInterval(() => { if (actual === laminas.length - 1 && paso >= pasosDe(actual)) return reproducir(); siguiente(); }, 1900);
+}
+function escalar() {
+  const k = Math.min(innerWidth / 1280, (innerHeight - 44) / 720);
+  $('#escenario').style.transform = `scale(${k})`;
+}
+if (pdf) {
+  laminas.forEach((l) => { l.classList.add('activa'); l.querySelectorAll('[data-paso]').forEach(activarPaso); });
+  document.querySelectorAll('[data-valor]').forEach((x) => { x.textContent = soles(Number(x.dataset.valor)); });
+  $('#meses').textContent = DATOS.meses.toFixed(1);
+} else {
+  escalar(); addEventListener('resize', escalar);
+  const n = Number((location.hash.match(/^#l(\d+)$/) || [])[1]);
+  mostrar(n ? n - 1 : 0, 0);
+  addEventListener('keydown', (e) => {
+    if (['ArrowRight', 'ArrowDown', ' ', 'PageDown'].includes(e.key)) { e.preventDefault(); siguiente(); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); anterior(); }
+    else if (e.key === 'p' || e.key === 'P') reproducir();
+    else if (e.key === 'r' || e.key === 'R') mostrar(0, 0);
+    else if (e.key === 'f' || e.key === 'F') pantallaCompleta();
+    else if (e.key === 'Home') mostrar(0, 0); else if (e.key === 'End') mostrar(laminas.length - 1, pasosDe(laminas.length - 1));
+  });
+  $('#escenario').addEventListener('click', (e) => { if (!e.target.closest('a,button')) siguiente(); });
+  $('#b-sig').addEventListener('click', siguiente); $('#b-ant').addEventListener('click', anterior); $('#b-auto').addEventListener('click', reproducir);
+  const pantallaCompleta = () => { (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.())?.catch?.(() => {}); };
+  $('#b-full').addEventListener('click', pantallaCompleta);
+  let x0 = null; addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) (dx < 0 ? siguiente : anterior)(); x0 = null; });
+}
+</script>

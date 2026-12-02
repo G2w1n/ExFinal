@@ -40,6 +40,7 @@ const FRASES = {
   'Reportes de ventas': T('Reportes de ventas', 'Sales reports', 'Rantikuy willakuykuna'),
   Personal: T('Personal', 'Staff', 'Llamkaqkuna'),
   'Bitácora': T('Bitácora', 'Audit log', 'Qillqa'),
+  'Indicadores del negocio': T('Indicadores del negocio', 'Business case', 'Rantikuy tupuykuna'),
   'Reseñas': T('Reseñas', 'Reviews', 'Rimaykuna'),
   'Campañas': T('Campañas', 'Campaigns', 'Willakuykuna'),
   'Administración': T('Administración', 'Administration', 'Kamachiy'),

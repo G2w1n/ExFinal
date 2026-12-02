@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>Viaje a Cusco · Sustentación</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -54,6 +55,25 @@ body.pdf *, body.pdf *::before, body.pdf *::after { animation-play-state: paused
 @media (prefers-reduced-motion: reduce) { [data-paso] { transition: opacity .2s; transform: none; } .anim { animation: none !important; } }
 </style>
 <style>
+.gana { display: grid; grid-template-columns: 1.6fr 1fr; gap: 20px; flex: 1; min-height: 0; }
+.razones { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.razon { background: var(--panel); border: 1px solid var(--linea); border-left: 3px solid var(--andes); border-radius: 12px; padding: 11px 14px; display: flex; flex-direction: column; gap: 4px; }
+.razon h3 { margin: 0; font: 600 15px/1.2 var(--display); }
+.razon p { margin: 0; font-size: 12.5px; line-height: 1.38; color: var(--suave); }
+.razon .dato { margin-top: auto; font: 700 13px var(--mono); color: var(--oro); }
+.neto3 { background: var(--panel); border: 1px solid var(--linea); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 9px; }
+.neto3 h3 { margin: 0; font: 600 15px var(--display); } .neto3 .sub { margin: 0; font-size: 12px; color: var(--suave); }
+.bn { display: grid; grid-template-columns: 92px 1fr; align-items: center; gap: 8px; font-size: 12px; }
+.bn .pista { position: relative; height: 26px; border-left: 0; }
+.bn .pista::before { content: ''; position: absolute; left: 50%; top: -4px; bottom: -4px; border-left: 1px dashed var(--suave); }
+.bn .b { position: absolute; top: 3px; height: 20px; width: 0; border-radius: 4px; transition: width 1s cubic-bezier(.2,.8,.2,1); }
+.bn .b.pos { left: 50%; background: var(--andes); border-radius: 0 4px 4px 0; } .bn .b.neg { right: 50%; background: var(--alerta); border-radius: 4px 0 0 4px; }
+.bn .b.nos { background: var(--oro); }
+.bn .v { position: absolute; top: 5px; font: 700 11px var(--mono); white-space: nowrap; color: var(--tinta); }
+.bn.yo .nom { color: var(--oro); font-weight: 700; }
+.costo-honesto { margin: 0; font-size: 12.5px; color: var(--suave); border-top: 1px solid var(--linea); padding-top: 8px; }
+.costo-honesto b { color: var(--cobre); }
+body.pdf .bn .b { transition: none; }
 /* Portada */
 .portada { justify-content: flex-start; padding-top: 88px; }
 .portada > *:not(svg) { position: relative; z-index: 1; }
@@ -237,7 +257,7 @@ table.t.compacta td, table.t.compacta th { padding: 6px 8px; font-size: 12.5px; 
 
 <!-- 3 · Proceso antes -->
 <section class="lamina" aria-label="Proceso antes">
-  <p class="etiqueta cobre"><b>Criterio 3 · 6 pts</b> Proceso de negocio · ANTES</p>
+  <p class="etiqueta cobre">Proceso de negocio · ANTES</p>
   <h2>Antes: WhatsApp, llamadas y un cuaderno en cada empresa</h2>
   <div class="carriles">
     <div class="carril"><b>Cliente</b><div class="pasos">
@@ -259,7 +279,7 @@ table.t.compacta td, table.t.compacta th { padding: 6px 8px; font-size: 12.5px; 
 
 <!-- 4 · Proceso después -->
 <section class="lamina" aria-label="Proceso después">
-  <p class="etiqueta cobre"><b>Criterio 3 · 6 pts</b> Proceso de negocio · DESPUÉS</p>
+  <p class="etiqueta cobre">Proceso de negocio · DESPUÉS</p>
   <h2>Después: el pasaje <em>arrastra</em> los datos al estacionamiento</h2>
   <div class="carriles">
     <div class="carril"><b>Cliente</b><div class="pasos">
@@ -282,7 +302,7 @@ table.t.compacta td, table.t.compacta th { padding: 6px 8px; font-size: 12.5px; 
 
 <!-- 5 · Cambios por rol -->
 <section class="lamina" aria-label="Cambios por rol">
-  <p class="etiqueta cobre"><b>Criterio 3 · 6 pts</b> Cambios por rol</p>
+  <p class="etiqueta cobre">Cambios por rol</p>
   <h2>Qué cambia para cada persona</h2>
   <table class="t" data-paso="1">
     <thead><tr><th>Rol</th><th>Antes</th><th>Después</th></tr></thead>
@@ -299,7 +319,7 @@ table.t.compacta td, table.t.compacta th { padding: 6px 8px; font-size: 12.5px; 
 
 <!-- 6 · Medición -->
 <section class="lamina" aria-label="Medición de tiempo y errores">
-  <p class="etiqueta cobre"><b>Criterio 3 · 6 pts</b> Medición de tiempo y errores</p>
+  <p class="etiqueta cobre">Medición de tiempo y errores</p>
   <h2>Medimos el tiempo y los errores, antes y después</h2>
   <div class="medidas" id="medidas"></div>
   <p class="bajada" data-paso="2">Errores que el sistema ya <strong>no permite</strong> (cada uno probado en Postman: 115 pruebas, 0 fallas):</p>
@@ -325,7 +345,7 @@ table.t.compacta td, table.t.compacta th { padding: 6px 8px; font-size: 12.5px; 
 </section>
 <!-- 8 · Indicadores -->
 <section class="lamina" aria-label="Indicadores">
-  <p class="etiqueta cielo"><b>Criterio 2 · 7 pts</b> Sustento de negocio · indicadores</p>
+  <p class="etiqueta cielo">Sustento de negocio · indicadores</p>
   <h2>Cinco indicadores con fórmula, <em>antes y meta</em></h2>
   <div class="indicadores" id="indicadores"></div>
   <p class="bajada" data-paso="6">En la app, «Indicadores del negocio» mide en vivo desde la base de datos: ticket promedio, venta cruzada, satisfacción (estrellas), ocupación del bus y cancelaciones.</p>
@@ -333,7 +353,7 @@ table.t.compacta td, table.t.compacta th { padding: 6px 8px; font-size: 12.5px; 
 
 <!-- 9 · Beneficio mensual -->
 <section class="lamina" aria-label="Beneficio mensual">
-  <p class="etiqueta cielo"><b>Criterio 2 · 7 pts</b> De dónde sale el ahorro</p>
+  <p class="etiqueta cielo">De dónde sale el ahorro</p>
   <h2>Cada mes el sistema deja <em id="neto-titulo"></em></h2>
   <div class="ecuacion" id="ecuacion"></div>
   <div class="apilada" data-paso="6" id="apilada"></div>
@@ -342,7 +362,7 @@ table.t.compacta td, table.t.compacta th { padding: 6px 8px; font-size: 12.5px; 
 
 <!-- 10 · Recuperación -->
 <section class="lamina" aria-label="Recuperación de la inversión">
-  <p class="etiqueta cielo"><b>Criterio 2 · 7 pts</b> Retorno</p>
+  <p class="etiqueta cielo">Retorno</p>
   <h2>¿En cuántos meses se paga?</h2>
   <div class="recupera">
     <div class="col">
@@ -359,7 +379,7 @@ table.t.compacta td, table.t.compacta th { padding: 6px 8px; font-size: 12.5px; 
 
 <!-- 11 · Arquitectura -->
 <section class="lamina" aria-label="Arquitectura">
-  <p class="etiqueta"><b>Criterio 1 · 3 pts</b> Sustento técnico · arquitectura</p>
+  <p class="etiqueta">Sustento técnico · arquitectura</p>
   <h2>React pide, la API decide y PostgreSQL guarda</h2>
   <div class="arq" data-paso="1">
     <svg viewBox="0 0 1140 430" role="img" aria-label="Arquitectura: React en Vercel, API Node en Render, PostgreSQL en Neon">
@@ -397,7 +417,7 @@ table.t.compacta td, table.t.compacta th { padding: 6px 8px; font-size: 12.5px; 
 
 <!-- 12 · Control de datos y seguridad -->
 <section class="lamina" aria-label="Control de datos">
-  <p class="etiqueta"><b>Criterio 1 · 3 pts</b> Control de los datos y seguridad</p>
+  <p class="etiqueta">Control de los datos y seguridad</p>
   <h2>Los datos son nuestros, y los cuidamos</h2>
   <div class="controles">
     <div class="control" data-paso="1"><h3>Base propia</h3><p>Una sola base PostgreSQL con los datos de las 2 empresas; se consulta con SQL y se exporta cuando queramos.</p></div>
@@ -412,7 +432,7 @@ table.t.compacta td, table.t.compacta th { padding: 6px 8px; font-size: 12.5px; 
 
 <!-- 13 · TCO -->
 <section class="lamina" aria-label="Costo total a 3 años">
-  <p class="etiqueta"><b>Criterio 1 · 3 pts</b> Costo total de propiedad (TCO) a 3 años</p>
+  <p class="etiqueta">Costo total de propiedad (TCO) a 3 años</p>
   <h2>No comparamos el primer mes: comparamos <em>36 meses</em></h2>
   <div class="tco">
     <div class="caja" data-paso="1"><svg id="grafico-tco" viewBox="0 0 640 400" role="img" aria-label="Costo acumulado de cada opción en 36 meses"></svg></div>
@@ -423,7 +443,7 @@ table.t.compacta td, table.t.compacta th { padding: 6px 8px; font-size: 12.5px; 
 
 <!-- 14 · Matriz -->
 <section class="lamina" aria-label="Comparación con plataformas">
-  <p class="etiqueta cobre"><b>Criterio 4 · 4 pts</b> Comparación con plataformas</p>
+  <p class="etiqueta cobre">Comparación con plataformas</p>
   <h2>Seis opciones frente a ocho criterios</h2>
   <table class="t matriz" id="matriz" data-paso="1"></table>
   <p class="bajada" data-paso="2">Nuestro sistema pierde en dos criterios: tarda más en lanzarse y necesita alguien que lo mantenga. Lo decimos porque es la razón para elegir un enlatado.</p>
@@ -431,7 +451,7 @@ table.t.compacta td, table.t.compacta th { padding: 6px 8px; font-size: 12.5px; 
 
 <!-- 15 · Cuándo sí / no -->
 <section class="lamina" aria-label="Cuándo conviene cada opción">
-  <p class="etiqueta cobre"><b>Criterio 4 · 4 pts</b> Cuándo sí y cuándo no</p>
+  <p class="etiqueta cobre">Cuándo sí y cuándo no</p>
   <h2>No siempre conviene lo hecho a medida</h2>
   <div class="arbol" data-paso="1">
     <span class="nodo q">¿Tu proceso es estándar (catálogo simple, sin integraciones)?</span><span class="fl">sí →</span><span class="nodo fin2">Enlatado: Shopify, Wix, boletería SaaS</span>
@@ -439,6 +459,29 @@ table.t.compacta td, table.t.compacta th { padding: 6px 8px; font-size: 12.5px; 
     <span class="nodo q">¿Integras dos empresas o pagarías comisión por cada venta?</span><span class="fl">sí →</span><span class="nodo fin">A medida ✓ (nuestro caso)</span>
   </div>
   <div class="cuando" id="cuando"></div>
+</section>
+
+<!-- 16 · Por qué el nuestro -->
+<section class="lamina" aria-label="Por qué nuestro sistema">
+  <p class="etiqueta cobre">Comparación con plataformas · por qué el nuestro</p>
+  <h2>Para <em>este</em> negocio, el sistema a medida gana</h2>
+  <div class="gana">
+    <div class="razones">
+      <article class="razon" data-paso="1"><h3>Una sola compra: pasaje + estacionamiento</h3><p>Shopify, Wix o una boletería venden una sola cosa. El viajero tendría que comprar dos veces, en dos webs. Aquí lo ofrecemos en el mismo pago.</p><span class="dato">Venta cruzada 5 → 20 % · +S/ 1,701/mes</span></article>
+      <article class="razon" data-paso="1"><h3>Cero comisión por venta</h3><p>La boletería SaaS cobra ~8 % de cada pasaje y Shopify ~2 % por transacción. Nuestro costo es fijo aunque vendamos el doble.</p><span class="dato">S/ 3,360 al mes que no pagamos</span></article>
+      <article class="razon" data-paso="2"><h3>Ningún asiento se vende dos veces</h3><p>La compra bloquea el asiento dentro de una transacción de PostgreSQL y avisa a todos en tiempo real. En WordPress o Wix eso depende de un plugin ajeno.</p><span class="dato">Doble venta: rechazada (409)</span></article>
+      <article class="razon" data-paso="2"><h3>Los datos son nuestros</h3><p>Una base propia con las dos empresas: podemos medir los 5 indicadores, exportar y cumplir la Ley 29733 sin pedir permiso al proveedor.</p><span class="dato">100 % de cambios en bitácora</span></article>
+      <article class="razon" data-paso="3"><h3>Crece sin pagar por usuario</h3><p>Odoo cobra licencia por cada usuario. Agregar un vendedor, un cajero del aeropuerto o un rol nuevo aquí cuesta cero.</p><span class="dato">6 roles · S/ 0 por usuario extra</span></article>
+      <article class="razon" data-paso="3"><h3>El software se adapta al proceso</h3><p>Estados en orden (reservado → pagado → usado), QR en la puerta del aeropuerto y reportes del CRM hechos para nosotros. No cambiamos el negocio para que encaje.</p><span class="dato">12 → 2 min por operación</span></article>
+    </div>
+    <div class="neto3" data-paso="4">
+      <h3>Ganancia neta en 3 años</h3>
+      <p class="sub">Beneficio que logra cada opción − lo que cuesta (TCO)</p>
+      <div id="barras-neto" class="col" style="gap:9px"></div>
+      <p class="costo-honesto"><b>Lo que nos cuesta:</b> tarda más en lanzarse y necesita mantenimiento. Ya sumamos 10 h al mes de mantenimiento en el costo, y aun así gana.</p>
+      <p class="costo-honesto"><b style="color:var(--oro)">+S/ 40k</b> más que la segunda mejor opción (Odoo) en 3 años, y <b style="color:var(--oro)">+S/ 108k</b> más que Shopify.</p>
+    </div>
+  </div>
 </section>
 
 <!-- 16 · Cierre -->
@@ -454,7 +497,7 @@ table.t.compacta td, table.t.compacta th { padding: 6px 8px; font-size: 12.5px; 
   <button type="button" id="b-ant" aria-label="Anterior">←</button>
   <button type="button" id="b-sig" aria-label="Siguiente">→</button>
   <button type="button" id="b-auto" aria-pressed="false">▶ Reproducir</button>
-  <span id="contador">1 / 16</span>
+  <span id="contador">1 / 17</span>
   <span class="progreso"><span id="progreso"></span></span>
   <span class="ayuda">← → avanzar · P reproducir · F pantalla completa</span>
   <button type="button" id="b-full">⛶</button>
@@ -566,13 +609,28 @@ $('#escenarios').innerHTML = DATOS.sensibilidad.map((e) => `<div class="escenari
   $('#cuando').innerHTML = ps.map((p, i) => `<article data-paso="${2 + Math.floor(i / 3)}" style="border-top:3px solid ${COLOR[p.id]}"><h3>${p.nombre}</h3><p><span class="si">Sí:</span> ${DATOS.comparacion[p.id].si}</p><p><span class="no">No:</span> ${DATOS.comparacion[p.id].no}</p></article>`).join('');
 })();
 
+// ----- Lámina 16: por qué el nuestro -----
+(function porQue() {
+  const nom = { medida: 'A medida', shopify: 'Shopify', woo: 'WordPress', wix: 'Wix', boleteria: 'Boletería', odoo: 'Odoo' };
+  const filas = DATOS.plataformas.map((p) => ({ p, g: -p.neto3 })).sort((a, b) => b.g - a.g);
+  const tope = Math.max(...filas.map((f) => Math.abs(f.g)));
+  const k = (n) => `${n < 0 ? '−' : '+'}S/ ${Math.round(Math.abs(n) / 1000)}k`;
+  $('#barras-neto').innerHTML = filas.map(({ p, g }) => {
+    const w = (Math.abs(g) / tope) * 50;
+    const lado = g >= 0 ? 'pos' : 'neg';
+    const pos = g >= 0 ? `left:calc(50% + ${w}% + 6px)` : `right:calc(50% + ${w}% + 6px)`;
+    const v = w > 30 ? (g >= 0 ? `left:calc(50% + 6px);color:var(--noche)` : `right:calc(50% + 6px);color:var(--noche)`) : pos;
+    return `<div class="bn ${p.id === 'medida' ? 'yo' : ''}"><span class="nom">${nom[p.id]}</span><span class="pista"><span class="b ${lado} ${p.id === 'medida' ? 'nos' : ''}" data-w="${w.toFixed(1)}"></span><span class="v" style="${v}">${k(g)}</span></span></div>`;
+  }).join('');
+})();
+
 // ----- Lámina 16: cierre -----
 $('#cierre').innerHTML = [
-  ['1 · Técnico', '3 pts', 'React + Node + PostgreSQL, datos propios y TCO a 3 años', soles(DATOS.plataformas.find((p) => p.id === 'medida').tco3)],
-  ['2 · Negocio', '7 pts', '5 indicadores con fórmula, metas y retorno', `${DATOS.meses} meses`],
-  ['3 · Procesos', '6 pts', 'Antes y después, 6 roles, tiempo y errores', '12 → 2 min'],
-  ['4 · Plataformas', '4 pts', '6 opciones, 8 criterios, cuándo sí y cuándo no', '6 opciones'],
-].map(([t, p, d, c], i) => `<article data-paso="2"><span class="pts">${p}</span><h3>${t}</h3><p>${d}</p><span class="cifra">${c}</span></article>`).join('');
+  ['Técnico', '', 'React + Node + PostgreSQL, datos propios y TCO a 3 años', soles(DATOS.plataformas.find((p) => p.id === 'medida').tco3)],
+  ['Negocio', '', '5 indicadores con fórmula, metas y retorno', `${DATOS.meses} meses`],
+  ['Procesos', '', 'Antes y después, 6 roles, tiempo y errores', '12 → 2 min'],
+  ['Plataformas', '', '6 opciones, 8 criterios, cuándo sí y cuándo no', '6 opciones'],
+].map(([t, p, d, c], i) => `<article data-paso="2"><h3>${t}</h3><p>${d}</p><span class="cifra">${c}</span></article>`).join('');
 
 // ----- Navegación: láminas y pasos -----
 const laminas = [...document.querySelectorAll('.lamina')];

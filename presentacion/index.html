@@ -55,6 +55,25 @@ body.pdf *, body.pdf *::before, body.pdf *::after { animation-play-state: paused
 @media (prefers-reduced-motion: reduce) { [data-paso] { transition: opacity .2s; transform: none; } .anim { animation: none !important; } }
 </style>
 <style>
+.gana { display: grid; grid-template-columns: 1.6fr 1fr; gap: 20px; flex: 1; min-height: 0; }
+.razones { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.razon { background: var(--panel); border: 1px solid var(--linea); border-left: 3px solid var(--andes); border-radius: 12px; padding: 11px 14px; display: flex; flex-direction: column; gap: 4px; }
+.razon h3 { margin: 0; font: 600 15px/1.2 var(--display); }
+.razon p { margin: 0; font-size: 12.5px; line-height: 1.38; color: var(--suave); }
+.razon .dato { margin-top: auto; font: 700 13px var(--mono); color: var(--oro); }
+.neto3 { background: var(--panel); border: 1px solid var(--linea); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 9px; }
+.neto3 h3 { margin: 0; font: 600 15px var(--display); } .neto3 .sub { margin: 0; font-size: 12px; color: var(--suave); }
+.bn { display: grid; grid-template-columns: 92px 1fr; align-items: center; gap: 8px; font-size: 12px; }
+.bn .pista { position: relative; height: 26px; border-left: 0; }
+.bn .pista::before { content: ''; position: absolute; left: 50%; top: -4px; bottom: -4px; border-left: 1px dashed var(--suave); }
+.bn .b { position: absolute; top: 3px; height: 20px; width: 0; border-radius: 4px; transition: width 1s cubic-bezier(.2,.8,.2,1); }
+.bn .b.pos { left: 50%; background: var(--andes); border-radius: 0 4px 4px 0; } .bn .b.neg { right: 50%; background: var(--alerta); border-radius: 4px 0 0 4px; }
+.bn .b.nos { background: var(--oro); }
+.bn .v { position: absolute; top: 5px; font: 700 11px var(--mono); white-space: nowrap; color: var(--tinta); }
+.bn.yo .nom { color: var(--oro); font-weight: 700; }
+.costo-honesto { margin: 0; font-size: 12.5px; color: var(--suave); border-top: 1px solid var(--linea); padding-top: 8px; }
+.costo-honesto b { color: var(--cobre); }
+body.pdf .bn .b { transition: none; }
 /* Portada */
 .portada { justify-content: flex-start; padding-top: 88px; }
 .portada > *:not(svg) { position: relative; z-index: 1; }
@@ -442,6 +461,29 @@ table.t.compacta td, table.t.compacta th { padding: 6px 8px; font-size: 12.5px; 
   <div class="cuando" id="cuando"></div>
 </section>
 
+<!-- 16 · Por qué el nuestro -->
+<section class="lamina" aria-label="Por qué nuestro sistema">
+  <p class="etiqueta cobre">Comparación con plataformas · por qué el nuestro</p>
+  <h2>Para <em>este</em> negocio, el sistema a medida gana</h2>
+  <div class="gana">
+    <div class="razones">
+      <article class="razon" data-paso="1"><h3>Una sola compra: pasaje + estacionamiento</h3><p>Shopify, Wix o una boletería venden una sola cosa. El viajero tendría que comprar dos veces, en dos webs. Aquí lo ofrecemos en el mismo pago.</p><span class="dato">Venta cruzada 5 → 20 % · +S/ 1,701/mes</span></article>
+      <article class="razon" data-paso="1"><h3>Cero comisión por venta</h3><p>La boletería SaaS cobra ~8 % de cada pasaje y Shopify ~2 % por transacción. Nuestro costo es fijo aunque vendamos el doble.</p><span class="dato">S/ 3,360 al mes que no pagamos</span></article>
+      <article class="razon" data-paso="2"><h3>Ningún asiento se vende dos veces</h3><p>La compra bloquea el asiento dentro de una transacción de PostgreSQL y avisa a todos en tiempo real. En WordPress o Wix eso depende de un plugin ajeno.</p><span class="dato">Doble venta: rechazada (409)</span></article>
+      <article class="razon" data-paso="2"><h3>Los datos son nuestros</h3><p>Una base propia con las dos empresas: podemos medir los 5 indicadores, exportar y cumplir la Ley 29733 sin pedir permiso al proveedor.</p><span class="dato">100 % de cambios en bitácora</span></article>
+      <article class="razon" data-paso="3"><h3>Crece sin pagar por usuario</h3><p>Odoo cobra licencia por cada usuario. Agregar un vendedor, un cajero del aeropuerto o un rol nuevo aquí cuesta cero.</p><span class="dato">6 roles · S/ 0 por usuario extra</span></article>
+      <article class="razon" data-paso="3"><h3>El software se adapta al proceso</h3><p>Estados en orden (reservado → pagado → usado), QR en la puerta del aeropuerto y reportes del CRM hechos para nosotros. No cambiamos el negocio para que encaje.</p><span class="dato">12 → 2 min por operación</span></article>
+    </div>
+    <div class="neto3" data-paso="4">
+      <h3>Ganancia neta en 3 años</h3>
+      <p class="sub">Beneficio que logra cada opción − lo que cuesta (TCO)</p>
+      <div id="barras-neto" class="col" style="gap:9px"></div>
+      <p class="costo-honesto"><b>Lo que nos cuesta:</b> tarda más en lanzarse y necesita mantenimiento. Ya sumamos 10 h al mes de mantenimiento en el costo, y aun así gana.</p>
+      <p class="costo-honesto"><b style="color:var(--oro)">+S/ 40k</b> más que la segunda mejor opción (Odoo) en 3 años, y <b style="color:var(--oro)">+S/ 108k</b> más que Shopify.</p>
+    </div>
+  </div>
+</section>
+
 <!-- 16 · Cierre -->
 <section class="lamina" aria-label="Cierre">
   <p class="etiqueta">Conclusión</p>
@@ -455,7 +497,7 @@ table.t.compacta td, table.t.compacta th { padding: 6px 8px; font-size: 12.5px; 
   <button type="button" id="b-ant" aria-label="Anterior">←</button>
   <button type="button" id="b-sig" aria-label="Siguiente">→</button>
   <button type="button" id="b-auto" aria-pressed="false">▶ Reproducir</button>
-  <span id="contador">1 / 16</span>
+  <span id="contador">1 / 17</span>
   <span class="progreso"><span id="progreso"></span></span>
   <span class="ayuda">← → avanzar · P reproducir · F pantalla completa</span>
   <button type="button" id="b-full">⛶</button>
@@ -565,6 +607,21 @@ $('#escenarios').innerHTML = DATOS.sensibilidad.map((e) => `<div class="escenari
     + DATOS.criterios.map((c, i) => `<tr><td>${c}</td>${ps.map((p) => { const n = DATOS.comparacion[p.id].notas[i]; return `<td class="c v${n * 2}">${n === 1 ? '✓' : n === 0 ? '✗' : '½'}</td>`; }).join('')}</tr>`).join('')
     + `<tr class="nos"><td><strong>Puntaje (de 8)</strong></td>${ps.map((p) => `<td class="c">${DATOS.comparacion[p.id].notas.reduce((a, b) => a + b, 0)}</td>`).join('')}</tr></tbody>`;
   $('#cuando').innerHTML = ps.map((p, i) => `<article data-paso="${2 + Math.floor(i / 3)}" style="border-top:3px solid ${COLOR[p.id]}"><h3>${p.nombre}</h3><p><span class="si">Sí:</span> ${DATOS.comparacion[p.id].si}</p><p><span class="no">No:</span> ${DATOS.comparacion[p.id].no}</p></article>`).join('');
+})();
+
+// ----- Lámina 16: por qué el nuestro -----
+(function porQue() {
+  const nom = { medida: 'A medida', shopify: 'Shopify', woo: 'WordPress', wix: 'Wix', boleteria: 'Boletería', odoo: 'Odoo' };
+  const filas = DATOS.plataformas.map((p) => ({ p, g: -p.neto3 })).sort((a, b) => b.g - a.g);
+  const tope = Math.max(...filas.map((f) => Math.abs(f.g)));
+  const k = (n) => `${n < 0 ? '−' : '+'}S/ ${Math.round(Math.abs(n) / 1000)}k`;
+  $('#barras-neto').innerHTML = filas.map(({ p, g }) => {
+    const w = (Math.abs(g) / tope) * 50;
+    const lado = g >= 0 ? 'pos' : 'neg';
+    const pos = g >= 0 ? `left:calc(50% + ${w}% + 6px)` : `right:calc(50% + ${w}% + 6px)`;
+    const v = w > 30 ? (g >= 0 ? `left:calc(50% + 6px);color:var(--noche)` : `right:calc(50% + 6px);color:var(--noche)`) : pos;
+    return `<div class="bn ${p.id === 'medida' ? 'yo' : ''}"><span class="nom">${nom[p.id]}</span><span class="pista"><span class="b ${lado} ${p.id === 'medida' ? 'nos' : ''}" data-w="${w.toFixed(1)}"></span><span class="v" style="${v}">${k(g)}</span></span></div>`;
+  }).join('');
 })();
 
 // ----- Lámina 16: cierre -----

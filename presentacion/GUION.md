@@ -1,11 +1,11 @@
 # Guion del video · Grupo 15 · Viaje a Cusco
 
-Duración objetivo: **9:30** (máximo 10:00). Avanzar diapositivas con → ; `P` reproduce solo; `F` pantalla completa.
+Duración objetivo: **9:40** (máximo 10:00). Avanzar diapositivas con → ; `P` reproduce solo; `F` pantalla completa.
 
 | Integrante | Parte |
 |---|---|
 | **Julius** (Pérez Huamani, Julius Axl Nicolai) · TransAndino | Diapositivas 1–7 · Procesos (6 pts) |
-| **Jefferson** (Mueras Villanueva, Jefferson Percy) · Aeropuerto del Cusco | Diapositivas 8–16 · Negocio (7), Técnico (3), Comparación (4) |
+| **Jefferson** (Mueras Villanueva, Jefferson Percy) · Aeropuerto del Cusco | Diapositivas 8–17 · Negocio (7), Técnico (3), Comparación (4) |
 
 ---
 
@@ -43,13 +43,14 @@ Duración objetivo: **9:30** (máximo 10:00). Avanzar diapositivas con → ; `P`
 | 6:50 | 12 Control de datos | "Seguridad: JWT, roles, contraseñas cifradas, transacciones con bloqueo para que no se venda dos veces el mismo asiento, bitácora de cambios y cumplimiento de la Ley 29733 de datos personales." |
 | 7:20 | 13 Costo 3 años | "El costo total a 3 años de nuestra solución es **S/ 23,372**, y como genera beneficio, el resultado neto es **positivo en S/ 92 mil**." |
 
-## Bloque 5 · Comparación y cierre · 7:50 – 9:30 (Jefferson → ambos) — criterio 4 (4 pts)
+## Bloque 5 · Comparación y cierre · 7:50 – 9:40 (Jefferson → ambos) — criterio 4 (4 pts)
 
 | Tiempo | Diapositiva | Qué decir |
 |---|---|---|
-| 7:50 | 14 Matriz | "Comparamos seis opciones: a medida, Shopify, WordPress, Wix, SaaS de boletería y Odoo, en ocho criterios. Solo la nuestra une bus + aeropuerto con asientos en tiempo real." |
-| 8:30 | 15 Cuándo sí / no | "Honestamente: si solo quieres una vitrina, Wix basta. Si solo vendes boletos, un SaaS. Si necesitas integrar dos empresas y medir, conviene a medida." |
-| 9:00 | 16 Cierre | **Ambos:** "No lo supusimos: lo medimos. Gracias." |
+| 7:50 | 14 Matriz | "Comparamos seis opciones: a medida, Shopify, WordPress, Wix, SaaS de boletería y Odoo, en ocho criterios. Somos honestos: perdemos en rapidez de lanzamiento y necesitamos mantenimiento." |
+| 8:15 | 15 Cuándo sí / no | "Si solo quieres una vitrina, Wix basta. Si solo vendes boletos y no tienes equipo, un SaaS. Pero si integras dos empresas o pagarías comisión por cada venta, conviene a medida: ese es nuestro caso." |
+| 8:40 | 16 Por qué el nuestro | "¿Por qué gana el nuestro? Uno: el viajero compra pasaje y estacionamiento en un solo pago; ningún enlatado lo hace, y eso sube la venta cruzada de 5 a 20 %. Dos: cero comisión; la boletería nos cobraría S/ 3,360 al mes. Tres: ningún asiento se vende dos veces. Cuatro: los datos son nuestros. Cinco: crecer no cuesta licencias. Seis: el software se adapta al proceso, no al revés. En 3 años deja **S/ 92 mil** de ganancia neta: 40 mil más que Odoo, y Shopify y la boletería incluso pierden dinero." |
+| 9:20 | 17 Cierre | **Ambos:** "No lo supusimos: lo medimos. Gracias." |
 
 ---
 

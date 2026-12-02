@@ -36,7 +36,16 @@ export function armarMenu(usuario) {
     grupos.push({ modulo: 'ventanilla', titulo: 'Ventanilla', opciones });
   }
   if (personal.includes(ta) || personal.includes(aero)) {
-    grupos.push({ modulo: 'crm', titulo: 'CRM', opciones: [['/app/crm', 'Clientes'], ['/app/crm/indicadores', 'Indicadores']] });
+    const opciones = [['/app/crm', 'Clientes'], ['/app/crm/indicadores', 'Indicadores'], ['/app/crm/resenas', 'Reseñas']];
+    if (ta === 'administrador' || aero === 'administrador') opciones.push(['/app/crm/campanas', 'Campañas']);
+    grupos.push({ modulo: 'crm', titulo: 'CRM', opciones });
+    // Administración: reportes para todo el personal; lo demás según el rol de cada app
+    const admin = [];
+    if (ta === 'administrador') admin.push(['/app/admin/rutas', 'Rutas y precios']);
+    if (personal.includes(ta)) admin.push(['/app/admin/ocupacion', 'Ocupación por viaje']);
+    admin.push(['/app/admin/reportes', 'Reportes de ventas']);
+    if (ta === 'administrador' || aero === 'administrador') admin.push(['/app/admin/personal', 'Personal'], ['/app/admin/bitacora', 'Bitácora']);
+    grupos.push({ modulo: 'admin', titulo: 'Administración', opciones: admin });
   }
   return grupos;
 }

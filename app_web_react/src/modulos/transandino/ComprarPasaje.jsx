@@ -13,6 +13,7 @@ import { useAuth } from '../../context/AuthContext.jsx';
 import { useAvisos } from '../../context/AvisosContext.jsx';
 import { fechaHora, hoyEnLima, soles } from '../../utils/formato.js';
 import { FormViaje } from './FormViaje.jsx';
+import { Confeti } from '../../components/Confeti.jsx';
 import { CarruselDestinos } from '../../components/CarruselDestinos.jsx';
 
 export function ComprarPasaje() {
@@ -25,6 +26,7 @@ export function ComprarPasaje() {
   const [enviando, setEnviando] = useState(false);
   const [error, setError] = useState('');
   const [comprado, setComprado] = useState(null);
+  const [vuelta, setVuelta] = useState(null);
   const [pagando, setPagando] = useState(false);
 
   async function comprar(e) {
@@ -33,9 +35,17 @@ export function ComprarPasaje() {
     setEnviando(true);
     setError('');
     try {
-      const p = await pasajesApi.comprar({ ...viaje, correo_cliente: esPersonal ? correoCliente : undefined });
-      setComprado(p);
-      avisar(`Pasaje registrado · ${p.codigo}`);
+      const datos = { ...viaje, cupon: viaje.cupon || undefined, correo_cliente: esPersonal ? correoCliente : undefined };
+      if (viaje.ida_vuelta) {
+        if (!viaje.fecha_vuelta) { setEnviando(false); return setError('Elige la fecha del regreso.'); }
+        const r = await pasajesApi.idaVuelta(datos);
+        setComprado(r.ida); setVuelta(r.vuelta);
+        avisar(`Ida y vuelta registrados · ${r.ida.codigo} y ${r.vuelta.codigo}`);
+      } else {
+        const p = await pasajesApi.comprar(datos);
+        setComprado(p); setVuelta(null);
+        avisar(`Pasaje registrado · ${p.codigo}`);
+      }
     } catch (err) {
       setError(mensajeDeError(err));
     } finally {
@@ -45,6 +55,7 @@ export function ComprarPasaje() {
 
   async function pagar(metodo) {
     const { pasaje } = await pasajesApi.pagar(comprado.id, metodo);
+    if (vuelta) setVuelta((await pasajesApi.pagar(vuelta.id, metodo)).pasaje);
     setComprado(pasaje);
     setPagando(false);
     avisar(`Pago aprobado · ${pasaje.codigo}`);
@@ -55,11 +66,19 @@ export function ComprarPasaje() {
       <Pagina modulo="transandino" titulo="Pasaje registrado">
         {!esPersonal && <PasosViaje actual={comprado.estado === 'registrado' ? 1 : 2} />}
         <div className="tarjeta confirmacion entrar-arriba">
+          {comprado.estado === 'pagado' && <Confeti />}
           {comprado.estado === 'pagado' && <Animacion nombre="check" className="lottie-check" etiqueta="Pago aprobado" />}
           <p className="codigo-grande">{comprado.codigo}</p>
           <p><strong>{comprado.origen} → {comprado.destino}</strong> · asiento {comprado.asiento} ({comprado.tipo_asiento})</p>
           <p>Sale {fechaHora(comprado.fecha_salida)} · llega {fechaHora(comprado.hora_llegada)}</p>
-          <p>Total {soles(comprado.precio)} · <Estado valor={comprado.estado} /></p>
+          <p>{vuelta ? 'Ida' : 'Total'} {soles(comprado.precio)}{Number(comprado.descuento) > 0 && <span className="ahorro"> · ahorraste {soles(comprado.descuento)}</span>} · <Estado valor={comprado.estado} /></p>
+          {vuelta && (
+            <div className="tramo-vuelta">
+              <p className="codigo-mediano">{vuelta.codigo}</p>
+              <p><strong>Regreso {vuelta.origen} → {vuelta.destino}</strong> · asiento {vuelta.asiento} · sale {fechaHora(vuelta.fecha_salida)}</p>
+              <p>Vuelta {soles(vuelta.precio)} · <strong>Total {soles(Number(comprado.precio) + Number(vuelta.precio))}</strong> · <Estado valor={vuelta.estado} /></p>
+            </div>
+          )}
           <div className="acciones">
             {comprado.estado === 'registrado' && <button type="button" className="btn btn-ta" onClick={() => setPagando(true)}>Pagar ahora</button>}
             {comprado.estado === 'pagado' && <Link className="btn btn-borde" to={`/app/comprobante/pasaje/${comprado.id}`}>Ver comprobante</Link>}
@@ -67,11 +86,12 @@ export function ComprarPasaje() {
               <Link className="btn btn-aero" to={`/app/aeropuerto/reservar?pasaje=${comprado.id}`}>Reservar estacionamiento</Link>
             )}
             <Link className="btn btn-borde" to={esPersonal ? '/app/transandino/panel' : '/app/transandino/mis-pasajes'}>{esPersonal ? 'Ir al panel' : 'Ver mis pasajes'}</Link>
-            <button type="button" className="btn btn-borde" onClick={() => { setComprado(null); setViaje({ ...viaje, asiento: null }); }}>Comprar otro</button>
+            <button type="button" className="btn btn-borde" onClick={() => { setComprado(null); setVuelta(null); setViaje({ ...viaje, asiento: null, ida_vuelta: false, cupon: '' }); }}>Comprar otro</button>
           </div>
           {!esPersonal && <p className="nota">¿Llegas al aeropuerto? Reserva tu estacionamiento: la fecha y la hora ya vienen llenas.</p>}
         </div>
-        <DialogoPago abierto={pagando} concepto={`Pasaje ${comprado.codigo}`} monto={comprado.precio} permitirEfectivo={esPersonal}
+        <DialogoPago abierto={pagando} concepto={vuelta ? `Pasajes ${comprado.codigo} y ${vuelta.codigo}` : `Pasaje ${comprado.codigo}`}
+          monto={vuelta ? Number(comprado.precio) + Number(vuelta.precio) : comprado.precio} permitirEfectivo={esPersonal}
           onPagar={pagar} onCerrar={() => setPagando(false)} />
       </Pagina>
     );
@@ -88,7 +108,7 @@ export function ComprarPasaje() {
             <input type="email" value={correoCliente} onChange={(e) => setCorreoCliente(e.target.value)} required placeholder="cliente1@correo.com" />
           </label>
         )}
-        <FormViaje viaje={viaje} setViaje={setViaje} />
+        <FormViaje viaje={viaje} setViaje={setViaje} permitirIdaVuelta={!esPersonal} />
         {error && <p className="error-campo" role="alert">{error}</p>}
         <button className="btn btn-ta" type="submit" disabled={enviando}>{enviando ? 'Guardando…' : 'Registrar pasaje'}</button>
       </form>

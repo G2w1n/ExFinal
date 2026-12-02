@@ -2,7 +2,7 @@
 // Portada pública común: TransAndino + Aeropuerto en un solo sitio
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { imagenesApi, pasajesApi } from '../api/servicios.api.js';
+import { imagenesApi, pasajesApi, publicoApi } from '../api/servicios.api.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { hoyEnLima, soles } from '../utils/formato.js';
 import { CabeceraPublica, PiePublico } from '../components/Publico.jsx';
@@ -10,9 +10,41 @@ import { Tablero } from '../vuelos/Tablero.jsx';
 import { Revelar } from '../components/Revelar.jsx';
 import { Animacion } from '../components/Animacion.jsx';
 import { useTranslation } from 'react-i18next';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Estrellas } from '../components/Estrellas.jsx';
 import { Credito, useFondoEscena } from '../components/FotoEscena.jsx';
 import { PAISAJES, useFotos } from '../hooks/useFotos.js';
+
+// Lo que dicen los viajeros: reseñas de 4 y 5 estrellas que pasan solas, una a la vez
+function Opiniones() {
+  const [lista, setLista] = useState([]);
+  const [i, setI] = useState(0);
+  useEffect(() => { publicoApi.resenas().then(setLista).catch(() => setLista([])); }, []);
+  useEffect(() => {
+    if (lista.length < 2) return undefined;
+    const t = setInterval(() => setI((n) => (n + 1) % lista.length), 5500);
+    return () => clearInterval(t);
+  }, [lista.length]);
+  if (!lista.length) return null;
+  const r = lista[i % lista.length];
+  return (
+    <Revelar as="section" className="bloque opiniones" aria-label="Opiniones de viajeros">
+      <h2>Lo que dicen nuestros viajeros</h2>
+      <div className="opinion-marco">
+        <AnimatePresence mode="wait">
+          <motion.figure key={i} className="opinion" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -14 }} transition={{ duration: 0.4 }}>
+            <Estrellas valor={r.estrellas} tamano={20} />
+            <blockquote>“{r.comentario}”</blockquote>
+            <figcaption><strong>{r.cliente}</strong> · {r.ruta}</figcaption>
+          </motion.figure>
+        </AnimatePresence>
+        <div className="opinion-puntos" role="tablist" aria-label="Elegir opinión">
+          {lista.map((x, n) => <button key={n} type="button" role="tab" aria-selected={n === i % lista.length} aria-label={`Opinión ${n + 1}`} onClick={() => setI(n)} />)}
+        </div>
+      </div>
+    </Revelar>
+  );
+}
 
 // Galería de paisajes (fotos de la página guardadas en Neon); si no hay fotos, no aparece
 function Galeria() {
@@ -103,6 +135,8 @@ export function Inicio() {
         </Revelar>
 
         <Galeria />
+
+        <Opiniones />
 
         <Revelar as="section" className="bloque dos-apps">
           <article className="tarjeta-app app-ta">

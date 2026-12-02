@@ -1,5 +1,6 @@
 // src/pages/Login.jsx
 // Un solo inicio de sesión para todas las apps del grupo (React Hook Form + Zod)
+import { FondoAcceso } from '../components/FondoAcceso.jsx';
 import { useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
@@ -43,6 +44,7 @@ export function Login() {
 
   return (
     <main className="acceso" id="contenido">
+      <FondoAcceso indice={0} />
       <motion.form className="tarjeta-acceso" onSubmit={handleSubmit(entrar)} noValidate
         initial={{ opacity: 0, y: 24, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 24 }}>
         <p className="kicker">Grupo 15 · acceso único</p>

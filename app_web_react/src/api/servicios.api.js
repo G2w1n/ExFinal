@@ -79,3 +79,32 @@ export const imagenesApi = {
 };
 imagenesApi.catalogo = () => datos(api.get('/imagenes'));
 imagenesApi.ejemplos = (reemplazar = false) => datos(api.post('/imagenes/ejemplos', { reemplazar }));
+
+// Fase 14 · cuenta del cliente, cupones, reseñas y administración
+pasajesApi.idaVuelta = (d) => datos(api.post('/pasajes/ida-vuelta', d));
+export const cuentaApi = {
+  puntos: () => datos(api.get('/mi/puntos')),
+  canjear: () => datos(api.post('/mi/canjes')),
+  gastos: () => datos(api.get('/mi/gastos')),
+  cupones: () => datos(api.get('/mi/cupones')),
+  resenar: (d) => datos(api.post('/mi/resenas', d)),
+};
+export const publicoApi = {
+  cupon: (codigo) => datos(api.get(`/cupones/${encodeURIComponent(codigo)}`)),
+  resenas: () => datos(api.get('/resenas')),
+};
+export const adminApi = {
+  resumen: () => datos(api.get('/admin/resumen')),
+  rutas: () => datos(api.get('/admin/rutas')),
+  crearRuta: (d) => datos(api.post('/admin/rutas', d)),
+  actualizarRuta: (id, d) => datos(api.put(`/admin/rutas/${id}`, d)),
+  personal: () => datos(api.get('/admin/personal')),
+  crearEmpleado: (d) => datos(api.post('/admin/personal', d)),
+  actualizarPersona: (id, d) => datos(api.patch(`/admin/personal/${id}`, d)),
+  ocupacion: (desde, dias = 14) => datos(api.get('/admin/ocupacion', { params: { desde, dias } })),
+  ventas: (desde, hasta) => datos(api.get('/admin/reportes/ventas', { params: { desde, hasta } })),
+  bitacora: (params) => datos(api.get('/admin/bitacora', { params })),
+  resenas: () => datos(api.get('/admin/resenas')),
+  campanas: () => datos(api.get('/admin/campanas')),
+  crearCampana: (d) => datos(api.post('/admin/campanas', d)),
+};

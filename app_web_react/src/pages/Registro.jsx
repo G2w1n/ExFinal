@@ -1,5 +1,6 @@
 // src/pages/Registro.jsx
 // Cuenta nueva (cliente en TransAndino y en el Aeropuerto). React Hook Form + Zod: avisa campo por campo.
+import { FondoAcceso } from '../components/FondoAcceso.jsx';
 import { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
@@ -38,6 +39,7 @@ export function Registro() {
 
   return (
     <main className="acceso" id="contenido">
+      <FondoAcceso indice={1} />
       <motion.form className="tarjeta-acceso" onSubmit={handleSubmit(crear)} noValidate
         initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ type: 'spring', stiffness: 260, damping: 24 }}>
         <p className="kicker">Grupo 15</p>

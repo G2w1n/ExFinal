@@ -12,12 +12,26 @@ export const PASAJE = { semicama: 60, cama: 85, kgLibres: 20, porKgExtra: 4, asi
 // El bus tiene 40 asientos: del 1 al 12 son cama (1.er piso) y del 13 al 40 semicama (2.º piso)
 export const tipoDeAsiento = (asiento) => (Number(asiento) <= PASAJE.asientosCama ? 'cama' : 'semicama');
 
-export function cotizarPasaje({ asiento, tipo_asiento = asiento ? tipoDeAsiento(asiento) : 'semicama', equipaje_kg = 0 }) {
-  const base = tipo_asiento === 'cama' ? PASAJE.cama : PASAJE.semicama;
+// precios: los de la ruta ({ semicama, cama }); descuentos: [{ etiqueta, porcentaje }] (cupón, ida y vuelta).
+// Los descuentos se suman, con un tope de 50 %, y se aplican al pasaje completo (asiento + equipaje).
+export const TOPE_DESCUENTO = 50;
+export function cotizarPasaje({ asiento, tipo_asiento = asiento ? tipoDeAsiento(asiento) : 'semicama', equipaje_kg = 0, precios = PASAJE, descuentos = [] }) {
+  const base = Number(tipo_asiento === 'cama' ? precios.cama : precios.semicama);
   const kgExtra = Math.max(0, Math.ceil(Number(equipaje_kg) || 0) - PASAJE.kgLibres);
   const lineas = [{ etiqueta: `Asiento ${tipo_asiento === 'cama' ? 'cama (1.er piso)' : 'semicama (2.º piso)'}`, valor: base }];
   if (kgExtra > 0) lineas.push({ etiqueta: `Exceso de equipaje (${kgExtra} kg × ${soles(PASAJE.porKgExtra)})`, valor: kgExtra * PASAJE.porKgExtra });
-  return { lineas, total: redondear(lineas.reduce((s, l) => s + l.valor, 0)) };
+  const subtotal = redondear(lineas.reduce((s, l) => s + l.valor, 0));
+  let restante = TOPE_DESCUENTO;
+  let descuento = 0;
+  for (const d of descuentos) {
+    const pct = Math.min(d.porcentaje, restante);
+    if (pct <= 0) break;
+    restante -= pct;
+    const valor = redondear(subtotal * pct / 100);
+    descuento = redondear(descuento + valor);
+    lineas.push({ etiqueta: `${d.etiqueta} (−${pct} %)`, valor: -valor });
+  }
+  return { lineas, subtotal, descuento, total: redondear(subtotal - descuento) };
 }
 
 /* ============================== Aeropuerto: estacionamiento ============================== */

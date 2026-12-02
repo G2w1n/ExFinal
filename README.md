@@ -150,6 +150,34 @@ Las fotos se guardan **dentro de la base** (columna `BYTEA` de la tabla `imagene
 - Cada foto tiene una versión (`?v=`): el navegador la guarda en caché y la vuelve a pedir solo cuando cambia.
 - Rutas: `GET · PUT · DELETE /api/imagenes/{perfil|destino}/{id}` (documentadas en Swagger).
 
+## Fase 14 · Experiencia del cliente y administración
+
+**Para el cliente**
+| Función | Dónde |
+|---|---|
+| **Cupones de descuento** (`CUSCO10`, `BIENVENIDA15`): se validan y se aplican en el servidor | Comprar pasaje |
+| **Ida y vuelta** con 10 % en cada tramo (si existe la ruta de regreso) | Comprar pasaje |
+| **Cancelar con reembolso** hasta 24 h antes de la salida (el personal, siempre) | Mis pasajes / Mis reservas |
+| **Reseñas**: estrellas y comentario después de viajar; las buenas salen en la portada | Mis pasajes · portada |
+| **Pasajero frecuente**: 1 punto por cada S/ 10; niveles Explorador → Viajero → Cóndor andino; 30 puntos = cupón de 10 % | Mi perfil |
+| **Mis gastos** por mes con gráfico; descarga en Excel y PDF | Mi perfil |
+| **Recordatorios**: viaje en 24 h, llegada de hoy, reseña pendiente, campañas | Campana de avisos |
+
+**Para el personal y los administradores**
+| Función | Quién |
+|---|---|
+| **Panel de inicio** con el resumen del día (salidas, llegadas, ventas, pendientes, caja, reseñas) | Todo el personal |
+| **Rutas y precios**: horario, duración, precio semicama/cama, pausar o crear rutas | Admin TransAndino |
+| **Personal**: crear cuentas (contraseña temporal), cambiar el rol en su app, desactivar | Administradores (cada uno, su app) |
+| **Ocupación por viaje**: mapa de calor de 14 días, alerta con 5 asientos libres o menos | Personal TransAndino |
+| **Reportes de ventas** por día, ruta y medio de pago; descarga en Excel y PDF | Todo el personal |
+| **Bitácora**: quién cambió cada estado y cuándo | Administradores |
+| **Reseñas** con promedio y reparto por estrellas · **Campañas** con cupón para un tipo de cliente | CRM |
+
+**Animaciones e imágenes:** fotos de Neon de fondo en el login, el registro y los paneles (con acercamiento lento), confeti al pagar y al canjear puntos, contadores animados, mapa de calor que aparece celda por celda, estrellas animadas y carrusel de opiniones en la portada.
+
+**Base de datos:** corre `app_web_node_api/database/migracion-fase-14.sql` en Neon (crea cupones, reseñas, reembolsos, canjes, campañas y los precios por ruta; no borra nada). Debe mostrar `listo · 6 · 2`.
+
 ## Cuentas de prueba (contraseña `123456`)
 
 | Correo | Roles |

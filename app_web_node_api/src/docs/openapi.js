@@ -24,7 +24,7 @@ export const openapi = {
   components: { securitySchemes: { bearer: { type: 'http', scheme: 'bearer', bearerFormat: 'JWT' } } },
   tags: [
     { name: 'Sesión' }, { name: 'TransAndino · pasajes' }, { name: 'Aeropuerto · reservas' },
-    { name: 'Integraciones' }, { name: 'Caja' }, { name: 'CRM' }, { name: 'Imágenes' }, { name: 'Sistema' },
+    { name: 'Integraciones' }, { name: 'Caja' }, { name: 'CRM' }, { name: 'Mi cuenta' }, { name: 'Administración' }, { name: 'Imágenes' }, { name: 'Sistema' },
   ],
   paths: {
     '/salud': { get: op('Sistema', 'Estado de la API y de la base de datos') },
@@ -35,7 +35,7 @@ export const openapi = {
     '/pasajes/rutas': { get: op('TransAndino · pasajes', 'Rutas y horarios (público)') },
     '/pasajes/asientos': { get: op('TransAndino · pasajes', 'Asientos ocupados de un viaje', { parameters: query('id_ruta', 'fecha') }) },
     '/pasajes/disponibilidad': { get: op('TransAndino · pasajes', 'Asientos vendidos por día (calendario)', { parameters: query('id_ruta', 'desde', 'dias') }) },
-    '/pasajes/cotizar': { post: op('TransAndino · pasajes', 'Precio calculado en el servidor', { requestBody: cuerpo({ asiento: { type: 'integer', example: 3 }, equipaje_kg: { type: 'number', example: 25 } }) }) },
+    '/pasajes/cotizar': { post: op('TransAndino · pasajes', 'Precio calculado en el servidor', { requestBody: cuerpo({ id_ruta: { type: 'integer', example: 1 }, asiento: { type: 'integer', example: 3 }, equipaje_kg: { type: 'number', example: 25 }, cupon: { type: 'string', example: 'CUSCO10' }, ida_vuelta: { type: 'boolean' } }) }) },
     '/pasajes': {
       post: op('TransAndino · pasajes', 'Comprar pasaje (el personal puede vender con correo_cliente)', { security: conSesion, requestBody: cuerpo({ id_ruta: { type: 'integer', example: 1 }, fecha: { type: 'string', example: '2026-12-20' }, asiento: { type: 'integer', example: 15 }, equipaje_kg: { type: 'number', example: 18 }, correo_cliente: { type: 'string' } }, ['id_ruta', 'fecha', 'asiento']) }),
       get: op('TransAndino · pasajes', 'Panel: listar pasajes (personal TransAndino)', { security: conSesion, parameters: query('buscar', 'estado', 'fecha') }),
@@ -88,6 +88,34 @@ export const openapi = {
     '/crm/clientes': { get: op('CRM', 'Clientes por tipo', { security: conSesion, parameters: query('buscar', 'segmento') }) },
     '/crm/clientes/{id}': { get: op('CRM', 'Ficha del cliente', { security: conSesion, parameters: id }) },
     '/crm/clientes/{id}/notas': { post: op('CRM', 'Agregar nota de seguimiento', { security: conSesion, parameters: id, requestBody: cuerpo({ texto: { type: 'string' } }, ['texto']) }) },
+
+    '/pasajes/ida-vuelta': { post: op('TransAndino · pasajes', 'Comprar ida y vuelta (10 % en cada tramo)', { security: conSesion, requestBody: cuerpo({ id_ruta: { type: 'integer', example: 1 }, fecha: { type: 'string', example: '2027-01-20' }, asiento: { type: 'integer', example: 15 }, fecha_vuelta: { type: 'string', example: '2027-01-25' }, asiento_vuelta: { type: 'integer' }, cupon: { type: 'string', example: 'CUSCO10' } }, ['id_ruta', 'fecha', 'asiento', 'fecha_vuelta']) }) },
+    '/cupones/{codigo}': { get: op('Mi cuenta', 'Validar un cupón', { parameters: [{ name: 'codigo', in: 'path', required: true, schema: { type: 'string', example: 'CUSCO10' } }] }) },
+    '/resenas': { get: op('Mi cuenta', 'Reseñas destacadas (4 y 5 estrellas) para la portada') },
+    '/mi/puntos': { get: op('Mi cuenta', 'Pasajero frecuente: puntos y nivel', { security: conSesion }) },
+    '/mi/canjes': { post: op('Mi cuenta', 'Canjear 30 puntos por un cupón de 10 %', { security: conSesion }) },
+    '/mi/gastos': { get: op('Mi cuenta', 'Gastos por mes y lista de pagos', { security: conSesion }) },
+    '/mi/cupones': { get: op('Mi cuenta', 'Mis cupones vigentes', { security: conSesion }) },
+    '/mi/resenas': { post: op('Mi cuenta', 'Calificar un viaje ya hecho', { security: conSesion, requestBody: cuerpo({ id_pasaje: { type: 'integer' }, estrellas: { type: 'integer', example: 5 }, comentario: { type: 'string' } }, ['id_pasaje', 'estrellas']) }) },
+    '/admin/resumen': { get: op('Administración', 'Resumen del día del personal', { security: conSesion }) },
+    '/admin/rutas': {
+      get: op('Administración', 'Rutas con precios (admin TransAndino)', { security: conSesion }),
+      post: op('Administración', 'Crear ruta', { security: conSesion, requestBody: cuerpo({ origen: { type: 'string' }, destino: { type: 'string' }, duracion_horas: { type: 'number' }, hora_salida: { type: 'string', example: '20:00' }, precio_semicama: { type: 'number' }, precio_cama: { type: 'number' } }, ['origen', 'destino', 'duracion_horas', 'hora_salida', 'precio_semicama', 'precio_cama']) }),
+    },
+    '/admin/rutas/{id}': { put: op('Administración', 'Cambiar horario, precios o pausar la ruta', { security: conSesion, parameters: id, requestBody: cuerpo({ hora_salida: { type: 'string' }, duracion_horas: { type: 'number' }, precio_semicama: { type: 'number' }, precio_cama: { type: 'number' }, activo: { type: 'boolean' } }) }) },
+    '/admin/personal': {
+      get: op('Administración', 'Personal de mi app (administradores)', { security: conSesion }),
+      post: op('Administración', 'Crear cuenta del personal (devuelve una contraseña temporal)', { security: conSesion, requestBody: cuerpo({ nombre: { type: 'string' }, correo: { type: 'string' }, modulo: { type: 'string', enum: ['transandino', 'aeropuerto'] }, rol: { type: 'string', enum: ['empleado', 'administrador'] } }, ['nombre', 'correo', 'modulo']) }),
+    },
+    '/admin/personal/{id}': { patch: op('Administración', 'Cambiar rol o activar/desactivar', { security: conSesion, parameters: id, requestBody: cuerpo({ modulo: { type: 'string' }, rol: { type: 'string' }, activo: { type: 'boolean' } }) }) },
+    '/admin/ocupacion': { get: op('Administración', 'Asientos vendidos por ruta y día', { security: conSesion, parameters: query('desde', 'dias') }) },
+    '/admin/reportes/ventas': { get: op('Administración', 'Ventas por día, ruta y medio de pago', { security: conSesion, parameters: query('desde', 'hasta') }) },
+    '/admin/bitacora': { get: op('Administración', 'Bitácora de cambios de estado (administradores)', { security: conSesion, parameters: query('entidad', 'buscar') }) },
+    '/admin/resenas': { get: op('CRM', 'Reseñas con promedio y reparto por estrellas', { security: conSesion }) },
+    '/admin/campanas': {
+      get: op('CRM', 'Campañas enviadas', { security: conSesion }),
+      post: op('CRM', 'Enviar campaña con cupón a un tipo de cliente', { security: conSesion, requestBody: cuerpo({ nombre: { type: 'string' }, segmento: { type: 'string', enum: ['todos', 'frecuente', 'regular', 'nuevo', 'inactivo'] }, mensaje: { type: 'string' }, porcentaje: { type: 'integer', example: 10 }, dias: { type: 'integer', example: 30 } }, ['nombre', 'segmento', 'mensaje', 'porcentaje']) }),
+    },
 
     '/imagenes/{tipo}/{id}': {
       parameters: [

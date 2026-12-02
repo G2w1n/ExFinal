@@ -30,3 +30,11 @@ test('estacionamiento: tope diario, nocturna y fin de semana', () => {
 test('sumarHoras cruza el día sin zonas horarias', () => {
   assert.equal(sumarHoras('2026-11-15 20:00:00', 19), '2026-11-16 15:00:00');
 });
+
+test('pasaje: precio de la ruta y descuentos con tope de 50 %', () => {
+  const r = cotizarPasaje({ asiento: 20, precios: { semicama: 70, cama: 95 }, descuentos: [{ etiqueta: 'Cupón', porcentaje: 10 }, { etiqueta: 'Ida y vuelta', porcentaje: 10 }] });
+  assert.equal(r.subtotal, 70);
+  assert.equal(r.total, 56);
+  const tope = cotizarPasaje({ asiento: 20, descuentos: [{ etiqueta: 'A', porcentaje: 40 }, { etiqueta: 'B', porcentaje: 40 }] });
+  assert.equal(tope.total, 30); // 60 − 50 %
+});

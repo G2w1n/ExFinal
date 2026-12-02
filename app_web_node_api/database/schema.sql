@@ -6,7 +6,7 @@
 -- las tablas, y luego carga los datos de prueba. Úsalo en la base del grupo.
 -- =====================================================================
 
-DROP TABLE IF EXISTS imagenes, cajas, notas_cliente, estados_historial, pagos, reservas_estacionamiento,
+DROP TABLE IF EXISTS campana_clientes, campanas, canjes, reembolsos, resenas, cupones, imagenes, cajas, notas_cliente, estados_historial, pagos, reservas_estacionamiento,
   compras_pasajes, rutas, usuario_rol, usuarios CASCADE;
 
 -- ---------- Común: un usuario, varios roles ----------
@@ -36,6 +36,8 @@ CREATE TABLE rutas (
   destino         TEXT NOT NULL,
   duracion_horas  NUMERIC(4, 1) NOT NULL CHECK (duracion_horas > 0),
   hora_salida     TIME NOT NULL,                  -- salida diaria
+  precio_semicama NUMERIC(10, 2) NOT NULL DEFAULT 60 CHECK (precio_semicama > 0),   -- 2.º piso
+  precio_cama     NUMERIC(10, 2) NOT NULL DEFAULT 85 CHECK (precio_cama > 0),       -- 1.er piso
   activo          BOOLEAN NOT NULL DEFAULT TRUE,
   UNIQUE (origen, destino)
 );
@@ -51,6 +53,9 @@ CREATE TABLE compras_pasajes (
   tipo_asiento   TEXT NOT NULL DEFAULT 'semicama' CHECK (tipo_asiento IN ('semicama', 'cama')),
   equipaje_kg    NUMERIC(5, 1) NOT NULL DEFAULT 0 CHECK (equipaje_kg BETWEEN 0 AND 100),
   precio         NUMERIC(10, 2) NOT NULL CHECK (precio >= 0),
+  descuento      NUMERIC(10, 2) NOT NULL DEFAULT 0 CHECK (descuento >= 0),   -- cupón y/o ida y vuelta
+  cupon          TEXT,
+  id_ida         INTEGER REFERENCES compras_pasajes (id),                    -- pasaje de vuelta: su ida
   estado         TEXT NOT NULL DEFAULT 'registrado'
                  CHECK (estado IN ('registrado', 'pagado', 'abordado', 'cancelado')),
   creado         TIMESTAMPTZ NOT NULL DEFAULT NOW()
@@ -142,4 +147,62 @@ CREATE TABLE imagenes (
   credito      TEXT CHECK (char_length(credito) <= 300),  -- autor y licencia de las fotos de ejemplo
   actualizado  TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   PRIMARY KEY (tipo, id_entidad)
+);
+
+-- ---------- Fase 14: experiencia del cliente y administración ----------
+CREATE TABLE cupones (
+  codigo        TEXT PRIMARY KEY CHECK (codigo ~ '^[A-Z0-9-]{4,20}$'),
+  descripcion   TEXT NOT NULL CHECK (char_length(descripcion) BETWEEN 3 AND 120),
+  porcentaje    INTEGER NOT NULL CHECK (porcentaje BETWEEN 1 AND 50),
+  vigente_hasta DATE NOT NULL,
+  usos_max      INTEGER CHECK (usos_max > 0),            -- NULL = sin límite
+  usos          INTEGER NOT NULL DEFAULT 0,
+  id_usuario    INTEGER REFERENCES usuarios (id),        -- cupón personal (canje de puntos)
+  activo        BOOLEAN NOT NULL DEFAULT TRUE,
+  creado        TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE resenas (
+  id          SERIAL PRIMARY KEY,
+  id_pasaje   INTEGER NOT NULL UNIQUE REFERENCES compras_pasajes (id) ON DELETE CASCADE,
+  id_usuario  INTEGER NOT NULL REFERENCES usuarios (id),
+  estrellas   INTEGER NOT NULL CHECK (estrellas BETWEEN 1 AND 5),
+  comentario  TEXT CHECK (char_length(comentario) <= 500),
+  creado      TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE reembolsos (
+  id          SERIAL PRIMARY KEY,
+  entidad     TEXT NOT NULL CHECK (entidad IN ('pasaje', 'reserva')),
+  id_entidad  INTEGER NOT NULL,
+  id_usuario  INTEGER NOT NULL REFERENCES usuarios (id),
+  monto       NUMERIC(10, 2) NOT NULL CHECK (monto >= 0),
+  motivo      TEXT NOT NULL,
+  fecha       TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  UNIQUE (entidad, id_entidad)
+);
+
+-- Puntos de pasajero frecuente canjeados por un cupón personal
+CREATE TABLE canjes (
+  id          SERIAL PRIMARY KEY,
+  id_usuario  INTEGER NOT NULL REFERENCES usuarios (id),
+  puntos      INTEGER NOT NULL CHECK (puntos > 0),
+  cupon       TEXT NOT NULL REFERENCES cupones (codigo),
+  fecha       TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- Campañas del CRM: un mensaje + un cupón para un tipo de cliente
+CREATE TABLE campanas (
+  id          SERIAL PRIMARY KEY,
+  nombre      TEXT NOT NULL CHECK (char_length(nombre) BETWEEN 3 AND 80),
+  segmento    TEXT NOT NULL CHECK (segmento IN ('todos', 'frecuente', 'regular', 'nuevo', 'inactivo')),
+  mensaje     TEXT NOT NULL CHECK (char_length(mensaje) BETWEEN 5 AND 300),
+  cupon       TEXT REFERENCES cupones (codigo),
+  id_autor    INTEGER NOT NULL REFERENCES usuarios (id),
+  creado      TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE TABLE campana_clientes (
+  id_campana  INTEGER NOT NULL REFERENCES campanas (id) ON DELETE CASCADE,
+  id_usuario  INTEGER NOT NULL REFERENCES usuarios (id) ON DELETE CASCADE,
+  PRIMARY KEY (id_campana, id_usuario)
 );

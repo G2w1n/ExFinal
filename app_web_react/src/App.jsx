@@ -31,6 +31,13 @@ const Vuelos = perezoso(() => import('./pages/Vuelos.jsx'), 'Vuelos');
 const Estacionamiento = perezoso(() => import('./pages/Estacionamiento.jsx'), 'Estacionamiento');
 const MiPerfil = perezoso(() => import('./pages/MiPerfil.jsx'), 'MiPerfil');
 const FotosPagina = perezoso(() => import('./pages/FotosPagina.jsx'), 'FotosPagina');
+const RutasPrecios = perezoso(() => import('./admin/RutasPrecios.jsx'), 'RutasPrecios');
+const PersonalAdmin = perezoso(() => import('./admin/Personal.jsx'), 'Personal');
+const Ocupacion = perezoso(() => import('./admin/Ocupacion.jsx'), 'Ocupacion');
+const Reportes = perezoso(() => import('./admin/Reportes.jsx'), 'Reportes');
+const Bitacora = perezoso(() => import('./admin/Bitacora.jsx'), 'Bitacora');
+const Resenas = perezoso(() => import('./crm/Resenas.jsx'), 'Resenas');
+const Campanas = perezoso(() => import('./crm/Campanas.jsx'), 'Campanas');
 const Login = perezoso(() => import('./pages/Login.jsx'), 'Login');
 const Registro = perezoso(() => import('./pages/Registro.jsx'), 'Registro');
 // También el lector QR (garita), los gráficos y el generador de QR (comprobante)
@@ -77,6 +84,13 @@ export default function App() {
         <Route path="crm" element={<RutaProtegida personal><Clientes /></RutaProtegida>} />
         <Route path="crm/indicadores" element={<RutaProtegida personal><Indicadores /></RutaProtegida>} />
         <Route path="crm/clientes/:id" element={<RutaProtegida personal><FichaCliente /></RutaProtegida>} />
+        <Route path="crm/resenas" element={<RutaProtegida personal><Resenas /></RutaProtegida>} />
+        <Route path="crm/campanas" element={<RutaProtegida admin><Campanas /></RutaProtegida>} />
+        <Route path="admin/rutas" element={ruta('transandino', ['administrador'], <RutasPrecios />)} />
+        <Route path="admin/ocupacion" element={ruta('transandino', ['administrador', 'empleado'], <Ocupacion />)} />
+        <Route path="admin/reportes" element={<RutaProtegida personal><Reportes /></RutaProtegida>} />
+        <Route path="admin/personal" element={<RutaProtegida admin><PersonalAdmin /></RutaProtegida>} />
+        <Route path="admin/bitacora" element={<RutaProtegida admin><Bitacora /></RutaProtegida>} />
         <Route path="*" element={<Navigate to="/app" replace />} />
       </Route>
       <Route path="*" element={<NoEncontrado />} />

@@ -172,6 +172,29 @@ async function main() {
       ($2, $4, 'Pidió asiento cama en el primer piso por un tema de salud.')`,
       [clientes[0], clientes[2], ids['admin@aeropuerto.pe'], empTA]);
 
+    // Fase 14: precio propio de la ruta corta, cupones, reseñas de viajes hechos y una campaña del CRM
+    await db.query(`UPDATE rutas SET precio_semicama = 35, precio_cama = 50 WHERE origen = 'Ica' AND destino = 'Lima'`);
+    await db.query(`INSERT INTO cupones (codigo, descripcion, porcentaje, vigente_hasta, usos_max) VALUES
+      ('CUSCO10', '10 % en tu viaje a Cusco', 10, '2027-12-31', NULL),
+      ('BIENVENIDA15', '15 % en tu primer viaje', 15, '2027-12-31', 500),
+      ('VENCIDO20', 'Promoción de agosto (ya vencida)', 20, '2026-08-31', NULL)`);
+    const COMENTARIOS = [
+      [5, 'Bus muy cómodo y puntual. El estacionamiento ya estaba listo al llegar.'],
+      [4, 'Buen viaje; el asiento cama vale la pena.'],
+      [5, 'Todo en un solo lugar: pasaje y estacionamiento. Muy práctico.'],
+      [3, 'Llegamos 30 minutos tarde, pero el personal avisó a tiempo.'],
+      [5, 'Excelente atención en el terminal.'],
+      [4, 'Limpio y seguro. Volvería a viajar.'],
+    ];
+    const { rows: hechos } = await db.query(`SELECT id, id_usuario FROM compras_pasajes WHERE estado = 'abordado' ORDER BY id LIMIT 6`);
+    for (const [i, h] of hechos.entries()) {
+      await db.query(`INSERT INTO resenas (id_pasaje, id_usuario, estrellas, comentario, creado) VALUES ($1, $2, $3, $4, NOW() - ($5 || ' days')::interval)`,
+        [h.id, h.id_usuario, COMENTARIOS[i][0], COMENTARIOS[i][1], String(10 + i * 7)]);
+    }
+    await db.query(`INSERT INTO campanas (nombre, segmento, mensaje, cupon, id_autor) VALUES
+      ('Vuelve a Cusco', 'frecuente', 'Gracias por viajar con nosotros: usa CUSCO10 en tu próximo viaje a Cusco.', 'CUSCO10', $1)`, [adminTA]);
+    await db.query(`INSERT INTO campana_clientes (id_campana, id_usuario) SELECT 1, id FROM unnest($1::int[]) AS id`, [clientes.slice(0, 3)]);
+
     // Las secuencias siguen después de los ids que pusimos a mano
     await db.query(`SELECT setval(pg_get_serial_sequence('compras_pasajes', 'id'), $1)`, [nPasaje]);
     await db.query(`SELECT setval(pg_get_serial_sequence('reservas_estacionamiento', 'id'), $1)`, [nReserva]);

@@ -74,6 +74,25 @@ body.pdf *, body.pdf *::before, body.pdf *::after { animation-play-state: paused
 .costo-honesto { margin: 0; font-size: 12.5px; color: var(--suave); border-top: 1px solid var(--linea); padding-top: 8px; }
 .costo-honesto b { color: var(--cobre); }
 body.pdf .bn .b { transition: none; }
+/* Historia del cliente */
+.historia svg { width: 100%; height: 250px; display: block; }
+.historia text { font-family: var(--texto); }
+.pasos-h { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.paso-h { background: var(--panel); border: 1px solid var(--linea); border-radius: 12px; padding: 10px 14px; font-size: 13px; color: var(--suave); }
+.paso-h b { display: block; color: var(--tinta); font: 600 15px var(--display); margin-bottom: 2px; }
+.paso-h .n { font: 700 12px var(--mono); color: var(--oro); }
+/* Supuestos y riesgos */
+.fuentes td:nth-child(2) { font: 700 13px var(--mono); color: var(--oro); white-space: nowrap; }
+.fuentes .est { font: 600 10px var(--mono); color: var(--cobre); border: 1px solid var(--cobre); border-radius: 4px; padding: 1px 5px; margin-left: 4px; }
+.fuentes .ofi { font: 600 10px var(--mono); color: var(--andes); border: 1px solid var(--andes); border-radius: 4px; padding: 1px 5px; margin-left: 4px; }
+.riesgos { display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; }
+.plan { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.plan li { display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: start; background: var(--panel); border: 1px solid var(--linea); border-radius: 12px; padding: 10px 12px; font-size: 13px; color: var(--suave); }
+.plan li b { color: var(--tinta); display: block; font: 600 14px var(--display); }
+.plan .num { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--cielo); color: var(--noche); font: 700 13px var(--mono); }
+.acumulado { display: flex; align-items: baseline; gap: 12px; }
+.acumulado strong { font: 700 30px var(--display); color: var(--andes); }
+.acumulado strong.neg { color: var(--alerta); }
 /* Portada */
 .portada { justify-content: flex-start; padding-top: 88px; }
 .portada > *:not(svg) { position: relative; z-index: 1; }
@@ -240,9 +259,9 @@ table.t.compacta td, table.t.compacta th { padding: 6px 8px; font-size: 12.5px; 
   <p class="etiqueta">El reto del negocio</p>
   <h2>Dos empresas atienden al <em>mismo viajero</em>, pero no se hablan</h2>
   <div class="islas">
-    <div class="isla ta" data-paso="1"><h3>TransAndino</h3><p>Vende pasajes a Cusco por WhatsApp y en agencia.</p><p>Anota en cuaderno; no sabe si el cliente llega en auto.</p></div>
+    <div class="isla ta" data-paso="1"><h3>TransAndino</h3><p>Vende pasajes a Cusco por WhatsApp y en agencia.</p><p>Anota en cuaderno; no sabe que su pasajero dejó el auto en el aeropuerto.</p></div>
     <div class="brecha" data-paso="2"><span class="rayo">⚡</span>sin datos compartidos</div>
-    <div class="isla ae" data-paso="1"><h3>Aeropuerto del Cusco</h3><p>Reserva estacionamiento por teléfono.</p><p>No sabe qué buses llegan ni a qué hora.</p></div>
+    <div class="isla ae" data-paso="1"><h3>Aeropuerto del Cusco</h3><p>Reserva estacionamiento por teléfono.</p><p>No sabe cuándo vuelve el dueño ni en qué bus llega.</p></div>
   </div>
   <p class="bajada" data-paso="3">Objetivos de negocio del SI que perseguimos (Laudon, cap. 1):</p>
   <div class="objetivos" data-paso="3">
@@ -253,6 +272,58 @@ table.t.compacta td, table.t.compacta th { padding: 6px 8px; font-size: 12.5px; 
     <div class="objetivo"><strong>Ventaja competitiva</strong>viaje integrado</div>
     <div class="objetivo"><strong>Supervivencia</strong>operar sin TI</div>
   </div>
+</section>
+
+<!-- 3 · Historia del cliente -->
+<section class="lamina historia" aria-label="Historia de un cliente">
+  <p class="etiqueta">Un cliente, dos empresas</p>
+  <h2>Deja su auto, vuela a Lima y <em>vuelve en bus</em></h2>
+  <svg viewBox="0 0 1140 250" role="img" aria-label="El cliente deja el auto en el aeropuerto del Cusco, vuela a Lima, vuelve en bus y recoge su auto">
+    <defs><linearGradient id="h-cielo" x1="0" x2="1"><stop offset="0" stop-color="#5aa9ff" stop-opacity=".0"/><stop offset=".5" stop-color="#5aa9ff" stop-opacity=".35"/><stop offset="1" stop-color="#5aa9ff" stop-opacity=".0"/></linearGradient></defs>
+    <!-- Lima -->
+    <g fill="#16303f" stroke="#24404f"><rect x="90" y="132" width="26" height="58"/><rect x="120" y="112" width="30" height="78"/><rect x="154" y="140" width="22" height="50"/><rect x="180" y="124" width="24" height="66"/></g>
+    <text x="147" y="218" fill="#eaf1ec" font-size="18" font-weight="700" text-anchor="middle">Lima</text>
+    <!-- Cusco: aeropuerto, estacionamiento y terminal -->
+    <g><rect x="930" y="126" width="80" height="44" rx="6" fill="#16303f" stroke="#5aa9ff"/><rect x="962" y="96" width="14" height="30" fill="#16303f" stroke="#5aa9ff"/><rect x="956" y="88" width="26" height="10" rx="3" fill="#5aa9ff"/>
+      <text x="970" y="153" fill="#9db3ab" font-size="12" text-anchor="middle">Aeropuerto</text></g>
+    <g><rect x="1022" y="166" width="92" height="44" rx="6" fill="none" stroke="#3ccf8e" stroke-dasharray="5 4"/><text x="1104" y="182" fill="#3ccf8e" font-size="16" font-weight="700" text-anchor="end">P</text></g>
+    <g><rect x="820" y="190" width="70" height="30" rx="6" fill="#16303f" stroke="#f2994a"/><text x="855" y="210" fill="#9db3ab" font-size="11" text-anchor="middle">Terminal</text></g>
+    <text x="1000" y="238" fill="#eaf1ec" font-size="18" font-weight="700" text-anchor="middle">Cusco</text>
+    <!-- ① deja el auto -->
+    <g data-paso="1">
+      <g class="auto"><rect x="-18" y="-9" width="36" height="13" rx="4" fill="#ffd28a"/><rect x="-10" y="-17" width="20" height="9" rx="3" fill="#ffd28a"/><circle cx="-10" cy="5" r="4" fill="#0a151d" stroke="#ffd28a"/><circle cx="10" cy="5" r="4" fill="#0a151d" stroke="#ffd28a"/>
+        <animateMotion dur="1.4s" begin="indefinite" fill="freeze" path="M1170 240 L1068 192" /></g>
+      <text x="1068" y="158" fill="#ffd28a" font-size="12" font-weight="700" text-anchor="middle">① deja su auto</text>
+    </g>
+    <!-- ② vuela a Lima -->
+    <g data-paso="2">
+      <path d="M940 110 C 760 0, 360 0, 170 100" fill="none" stroke="url(#h-cielo)" stroke-width="3" stroke-dasharray="8 8"/>
+      <g><path d="M18 0 L-10 -4 L-14 -15 L-19 -15 L-15 -3 L-19 -2 L-22 -8 L-25 -8 L-23 0 L-25 8 L-22 8 L-19 2 L-15 3 L-19 15 L-14 15 L-10 4 Z" fill="#5aa9ff"/>
+        <animateMotion dur="2.2s" begin="indefinite" fill="freeze" rotate="auto" path="M940 110 C 760 0, 360 0, 170 100" /></g>
+      <text x="560" y="70" fill="#5aa9ff" font-size="13" font-weight="700" text-anchor="middle">② vuela a Lima (trabajo, trámites, familia)</text>
+    </g>
+    <!-- ③ vuelve en bus -->
+    <g data-paso="3">
+      <path d="M200 200 C 420 250, 640 248, 818 208" fill="none" stroke="#f2994a" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+      <g><rect x="-24" y="-13" width="48" height="24" rx="5" fill="#f2994a"/><rect x="-18" y="-8" width="9" height="8" rx="1" fill="#0a151d"/><rect x="-6" y="-8" width="9" height="8" rx="1" fill="#0a151d"/><rect x="6" y="-8" width="9" height="8" rx="1" fill="#0a151d"/><circle cx="-13" cy="11" r="4" fill="#0a151d" stroke="#f2994a"/><circle cx="13" cy="11" r="4" fill="#0a151d" stroke="#f2994a"/>
+        <animateMotion dur="2.4s" begin="indefinite" fill="freeze" path="M200 200 C 420 250, 640 248, 790 212" /></g>
+      <text x="500" y="196" fill="#f2994a" font-size="13" font-weight="700" text-anchor="middle">③ vuelve con TransAndino (más barato, lleva carga)</text>
+    </g>
+    <!-- ④ recoge su auto -->
+    <g data-paso="4">
+      <path d="M890 200 C 940 196, 990 196, 1030 192" fill="none" stroke="#3ccf8e" stroke-width="2.5" stroke-dasharray="5 5"/>
+      <circle cx="866" cy="56" r="15" fill="#3ccf8e"/><path d="M858 56 L864 62 L875 50" fill="none" stroke="#0a151d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="890" y="52" fill="#3ccf8e" font-size="13" font-weight="700">④ llega el bus → recoge su auto</text>
+      <text x="890" y="70" fill="#9db3ab" font-size="12">el aeropuerto ya sabía la hora</text>
+    </g>
+  </svg>
+  <div class="pasos-h">
+    <div class="paso-h" data-paso="1"><span class="n">DÍA 1</span><b>Deja su auto</b>ya reservado en la web, junto con su pasaje de regreso.</div>
+    <div class="paso-h" data-paso="2"><span class="n">DÍA 1</span><b>Vuela a Lima</b>por trabajo, trámites o familia.</div>
+    <div class="paso-h" data-paso="3"><span class="n">DÍA 5</span><b>Vuelve en bus</b>el estacionamiento dura justo hasta que llega su bus.</div>
+    <div class="paso-h" data-paso="4"><span class="n">DÍA 6</span><b>Recoge su auto</b>la garita lee su QR; ya estaba pagado.</div>
+  </div>
+  <p class="bajada" data-paso="5">Antes, ninguna de las dos empresas sabía que era el mismo cliente. Ahora se le ofrece en el momento justo: <strong style="color:var(--oro)">12 de cada 100</strong> pasajeros a Cusco es nuestra meta.</p>
 </section>
 
 <!-- 3 · Proceso antes -->
@@ -284,12 +355,12 @@ table.t.compacta td, table.t.compacta th { padding: 6px 8px; font-size: 12.5px; 
   <div class="carriles">
     <div class="carril"><b>Cliente</b><div class="pasos">
       <div class="paso-caja ok" style="left:10px" data-paso="1">① Compra en la web: ruta, asiento, cupón</div>
-      <div class="paso-caja ok" style="left:505px" data-paso="4">④ Confirma su estacionamiento en 1 clic</div></div></div>
+      <div class="paso-caja ok" style="left:505px" data-paso="4">④ Paga su estacionamiento en el mismo pago</div></div></div>
     <div class="carril"><b>Sistema</b><div class="pasos">
       <div class="paso-caja sis" style="left:175px" data-paso="2">② Precio en el servidor y pago en línea</div>
-      <div class="paso-caja sis" style="left:340px" data-paso="3">③ F1: fecha y hora de llegada ya llenas</div></div></div>
+      <div class="paso-caja sis" style="left:340px" data-paso="3">③ F1: la llegada del bus = hora de recojo, ya llena</div></div></div>
     <div class="carril"><b>Personal (TransAndino y aeropuerto)</b><div class="pasos">
-      <div class="paso-caja ok" style="left:670px" data-paso="5">⑤ F3: ve los buses que llegan y prepara el espacio</div>
+      <div class="paso-caja ok" style="left:670px" data-paso="5">⑤ F3: ve qué dueños vuelven hoy y en qué bus</div>
       <div class="paso-caja ok" style="left:835px" data-paso="6">⑥ Garita lee el QR; aviso en vivo al cliente</div></div></div>
   </div>
   <div class="reloj" data-paso="7">
@@ -373,8 +444,29 @@ table.t.compacta td, table.t.compacta th { padding: 6px 8px; font-size: 12.5px; 
     <div class="col">
       <div class="caja" data-paso="3"><p class="etiqueta">Sensibilidad · ¿y si ahorramos menos?</p><div class="escenarios" id="escenarios"></div></div>
       <svg viewBox="0 0 520 170" data-paso="4" id="curva-rec" aria-label="Beneficio acumulado menos inversión, mes a mes"></svg>
+      <div class="caja acumulado" data-paso="5" id="acum" data-acum="1"><span class="mono" style="color:var(--suave)">Mes <span id="acum-mes">0</span></span><strong id="acum-val">−S/ 8,000</strong><span style="color:var(--suave);font-size:13px">ganancia acumulada</span></div>
     </div>
   </div>
+</section>
+
+<!-- Supuestos y fuentes -->
+<section class="lamina" aria-label="Supuestos y fuentes">
+  <p class="etiqueta cielo">Sustento de negocio · de dónde salen los números</p>
+  <h2>Cada supuesto tiene <em>una fuente</em></h2>
+  <table class="t compacta fuentes" data-paso="1">
+    <thead><tr><th>Supuesto</th><th>Valor</th><th>De dónde sale</th></tr></thead>
+    <tbody>
+      <tr><td>Costo por hora del personal</td><td>S/ 8</td><td>Sueldo mínimo S/ 1,130 + 45 % de beneficios sociales ÷ 208 h al mes <span class="ofi">OFICIAL</span></td></tr>
+      <tr><td>Tiempo por operación</td><td>12 → 2 min</td><td>Recorrido del proceso antes (chat + cuaderno + llamada) y después (web) <span class="est">ESTIMADO</span>; la app guarda la hora de cada paso para medirlo</td></tr>
+      <tr><td>Pasajes y reservas al mes</td><td>600 · 250</td><td>~20 pasajes y ~8 reservas por día <span class="est">ESTIMADO</span></td></tr>
+      <tr><td>Precio del pasaje · reserva</td><td>S/ 70 · S/ 45</td><td>Tarifas de la app: semicama S/ 60, cama S/ 85; reserva promedio <span class="est">ESTIMADO</span></td></tr>
+      <tr><td>Venta cruzada (meta)</td><td>5 → 12 %</td><td>Meta conservadora; la app la mide en vivo y se ajusta <span class="est">META</span></td></tr>
+      <tr><td>Inversión</td><td>S/ 8,000</td><td>320 h reales del proyecto × S/ 25 la hora de un desarrollador junior</td></tr>
+      <tr><td>Hosting</td><td>S/ 172/mes</td><td>Planes pagos de Render + Neon + Vercel (US$ 46) <span class="ofi">PRECIO DE LISTA</span></td></tr>
+      <tr><td>Plataformas</td><td>US$</td><td>Shopify Basic 39 · Wix Business 36 · Odoo 31 por usuario · boletería ~8 % por pasaje <span class="ofi">PRECIO DE LISTA</span></td></tr>
+    </tbody>
+  </table>
+  <p class="bajada" data-paso="2" style="font-size:15px">Tipo de cambio US$ 1 = S/ 3.75. Lo que es estimado, la página «Indicadores del negocio» lo reemplaza con datos reales de la base.</p>
 </section>
 
 <!-- 11 · Arquitectura -->
@@ -467,7 +559,7 @@ table.t.compacta td, table.t.compacta th { padding: 6px 8px; font-size: 12.5px; 
   <h2>Para <em>este</em> negocio, el sistema a medida gana</h2>
   <div class="gana">
     <div class="razones">
-      <article class="razon" data-paso="1"><h3>Una sola compra: pasaje + estacionamiento</h3><p>Shopify, Wix o una boletería venden una sola cosa. El viajero tendría que comprar dos veces, en dos webs. Aquí lo ofrecemos en el mismo pago.</p><span class="dato">Venta cruzada 5 → 20 % · +S/ 1,701/mes</span></article>
+      <article class="razon" data-paso="1"><h3>Una sola compra: pasaje + estacionamiento</h3><p>Shopify, Wix o una boletería venden una sola cosa. El viajero tendría que comprar dos veces, en dos webs. Aquí lo ofrecemos en el mismo pago.</p><span class="dato">Venta cruzada 5 → 12 % · +S/ 794/mes</span></article>
       <article class="razon" data-paso="1"><h3>Cero comisión por venta</h3><p>La boletería SaaS cobra ~8 % de cada pasaje y Shopify ~2 % por transacción. Nuestro costo es fijo aunque vendamos el doble.</p><span class="dato">S/ 3,360 al mes que no pagamos</span></article>
       <article class="razon" data-paso="2"><h3>Ningún asiento se vende dos veces</h3><p>La compra bloquea el asiento dentro de una transacción de PostgreSQL y avisa a todos en tiempo real. En WordPress o Wix eso depende de un plugin ajeno.</p><span class="dato">Doble venta: rechazada (409)</span></article>
       <article class="razon" data-paso="2"><h3>Los datos son nuestros</h3><p>Una base propia con las dos empresas: podemos medir los 5 indicadores, exportar y cumplir la Ley 29733 sin pedir permiso al proveedor.</p><span class="dato">100 % de cambios en bitácora</span></article>
@@ -479,8 +571,33 @@ table.t.compacta td, table.t.compacta th { padding: 6px 8px; font-size: 12.5px; 
       <p class="sub">Beneficio que logra cada opción − lo que cuesta (TCO)</p>
       <div id="barras-neto" class="col" style="gap:9px"></div>
       <p class="costo-honesto"><b>Lo que nos cuesta:</b> tarda más en lanzarse y necesita mantenimiento. Ya sumamos 10 h al mes de mantenimiento en el costo, y aun así gana.</p>
-      <p class="costo-honesto"><b style="color:var(--oro)">+S/ 40k</b> más que la segunda mejor opción (Odoo) en 3 años, y <b style="color:var(--oro)">+S/ 108k</b> más que Shopify.</p>
+      <p class="costo-honesto"><b style="color:var(--oro)">+S/ 32k</b> más que la segunda mejor opción (WordPress) en 3 años, y <b style="color:var(--oro)">+S/ 85k</b> más que Shopify.</p>
     </div>
+  </div>
+</section>
+
+<!-- Riesgos y próximos pasos -->
+<section class="lamina" aria-label="Riesgos y próximos pasos">
+  <p class="etiqueta">Riesgos y próximos pasos</p>
+  <h2>Qué puede salir mal y <em>qué sigue</em></h2>
+  <div class="riesgos">
+    <table class="t compacta" data-paso="1">
+      <thead><tr><th>Riesgo</th><th>Cómo lo cubrimos</th></tr></thead>
+      <tbody>
+        <tr><td>El servidor se cae o se duerme</td><td>Plan pago de Render incluido en el costo; ruta <code>/api/salud</code> para vigilarlo</td></tr>
+        <tr><td>Pérdida de datos</td><td>Neon guarda historial y permite restaurar; exportación a CSV y PDF</td></tr>
+        <tr><td>Fuga de datos personales</td><td>JWT, roles, contraseñas cifradas, validación en el servidor y Ley 29733</td></tr>
+        <tr><td>Pocos clientes usan la web</td><td>Cupones, puntos y campañas del CRM; la agencia vende con el mismo sistema</td></tr>
+        <tr><td>Depender de una sola persona</td><td>Código en GitHub, Swagger con 73 operaciones y 115 pruebas automáticas</td></tr>
+      </tbody>
+    </table>
+    <ol class="plan">
+      <li data-paso="2"><span class="num">1</span><span><b>Pago real</b>Yape y tarjeta con Niubiz o Izipay.</span></li>
+      <li data-paso="2"><span class="num">2</span><span><b>Aviso por WhatsApp</b>«Tu bus llega en 1 hora; tu auto está listo».</span></li>
+      <li data-paso="3"><span class="num">3</span><span><b>App móvil</b>Boleto y QR disponibles sin internet.</span></li>
+      <li data-paso="3"><span class="num">4</span><span><b>Más rutas</b>Arequipa y Puno con el mismo sistema.</span></li>
+      <li data-paso="4"><span class="num">5</span><span><b>Medir 3 meses</b>y ajustar las metas con los datos reales.</span></li>
+    </ol>
   </div>
 </section>
 
@@ -497,14 +614,14 @@ table.t.compacta td, table.t.compacta th { padding: 6px 8px; font-size: 12.5px; 
   <button type="button" id="b-ant" aria-label="Anterior">←</button>
   <button type="button" id="b-sig" aria-label="Siguiente">→</button>
   <button type="button" id="b-auto" aria-pressed="false">▶ Reproducir</button>
-  <span id="contador">1 / 17</span>
+  <span id="contador">1 / 20</span>
   <span class="progreso"><span id="progreso"></span></span>
   <span class="ayuda">← → avanzar · P reproducir · F pantalla completa</span>
   <button type="button" id="b-full">⛶</button>
 </nav>
 <script>
 // Datos del caso de negocio: generados con app_web_react/src/negocio/casoNegocio.js (mismas cifras que la app)
-const DATOS = {"supuestos":{"pasajesMes":600,"reservasMes":250,"pasajePromedio":70,"reservaPromedio":45,"aCusco":0.6,"costoHora":8,"minutosAntes":12,"minutosDespues":2,"erroresAntes":0.06,"erroresDespues":0.01,"costoError":30,"ventaCruzadaAntes":0.05,"ventaCruzadaDespues":0.2,"margenEstacionamiento":0.7,"horasDesarrollo":320,"costoHoraDesarrollo":25,"hostingMes":172,"mantenimientoHorasMes":10,"dominioAnual":60},"indicadores":[{"id":"tiempo","nombre":"Tiempo por operación","formula":"minutos de trabajo ÷ operaciones","antes":12,"despues":2,"unidad":"min","mejor":"menos","viajerosCusco":360,"horasAhorradas":141.7},{"id":"errores","nombre":"% de reservas con error","formula":"reservas con error ÷ reservas","antes":6,"despues":1,"unidad":"%","mejor":"menos","viajerosCusco":360,"horasAhorradas":141.7},{"id":"cruzada","nombre":"Venta cruzada","formula":"reservas enlazadas ÷ pasajeros a Cusco","antes":5,"despues":20,"unidad":"%","mejor":"mas","viajerosCusco":360,"horasAhorradas":141.7},{"id":"ticket","nombre":"Ticket promedio por viajero","formula":"ventas (pasaje + estacionamiento) ÷ viajeros","antes":71.35,"despues":75.4,"unidad":"S/","mejor":"mas","viajerosCusco":360,"horasAhorradas":141.7},{"id":"horas","nombre":"Horas de trabajo al mes","formula":"operaciones × minutos ÷ 60","antes":170,"despues":28.3,"unidad":"h","mejor":"menos","viajerosCusco":360,"horasAhorradas":141.7}],"beneficios":{"horasAhorradas":141.7,"tiempo":1133.33,"errores":375,"reservasNuevas":54,"ventaCruzada":1701,"bruto":3209.33,"operacion":427,"neto":2782.33},"inversion":8000,"meses":2.9,"sensibilidad":[{"escenario":"Pesimista","factor":0.5,"meses":6.8},{"escenario":"Esperado","factor":1,"meses":2.9},{"escenario":"Optimista","factor":1.3,"meses":2.1}],"plataformas":[{"id":"medida","nombre":"A medida (nuestro sistema)","inicial":8000,"mes":427,"comision":0,"cubreIntegracion":1,"mensual":427,"tco3":23372,"beneficio3":115536,"neto3":-92164},{"id":"shopify","nombre":"Shopify + app de reservas","inicial":3000,"mes":258.75,"comision":0.02,"cubreIntegracion":0.3,"mensual":1323.75,"tco3":50655,"beneficio3":34661,"neto3":15994},{"id":"woo","nombre":"WordPress + WooCommerce","inicial":3500,"mes":283.75,"comision":0,"cubreIntegracion":0.5,"mensual":283.75,"tco3":13715,"beneficio3":57768,"neto3":-44053},{"id":"wix","nombre":"Wix (plan Business)","inicial":1500,"mes":195,"comision":0,"cubreIntegracion":0.2,"mensual":195,"tco3":8520,"beneficio3":23107,"neto3":-14587},{"id":"boleteria","nombre":"SaaS de boletería de buses","inicial":0,"mes":0,"comision":0.08,"base":"pasajes","cubreIntegracion":0.15,"mensual":3360,"tco3":120960,"beneficio3":17330,"neto3":103630},{"id":"odoo","nombre":"ERP Odoo (6 usuarios)","inicial":15000,"mes":697.5,"comision":0,"cubreIntegracion":0.8,"mensual":697.5,"tco3":40110,"beneficio3":92429,"neto3":-52319}],"acumulado":[{"mes":0,"medida":8000,"shopify":3000,"woo":3500,"wix":1500,"boleteria":0,"odoo":15000},{"mes":1,"medida":8427,"shopify":4324,"woo":3784,"wix":1695,"boleteria":3360,"odoo":15698},{"mes":2,"medida":8854,"shopify":5648,"woo":4068,"wix":1890,"boleteria":6720,"odoo":16395},{"mes":3,"medida":9281,"shopify":6971,"woo":4351,"wix":2085,"boleteria":10080,"odoo":17093},{"mes":4,"medida":9708,"shopify":8295,"woo":4635,"wix":2280,"boleteria":13440,"odoo":17790},{"mes":5,"medida":10135,"shopify":9619,"woo":4919,"wix":2475,"boleteria":16800,"odoo":18488},{"mes":6,"medida":10562,"shopify":10943,"woo":5203,"wix":2670,"boleteria":20160,"odoo":19185},{"mes":7,"medida":10989,"shopify":12266,"woo":5486,"wix":2865,"boleteria":23520,"odoo":19883},{"mes":8,"medida":11416,"shopify":13590,"woo":5770,"wix":3060,"boleteria":26880,"odoo":20580},{"mes":9,"medida":11843,"shopify":14914,"woo":6054,"wix":3255,"boleteria":30240,"odoo":21278},{"mes":10,"medida":12270,"shopify":16238,"woo":6338,"wix":3450,"boleteria":33600,"odoo":21975},{"mes":11,"medida":12697,"shopify":17561,"woo":6621,"wix":3645,"boleteria":36960,"odoo":22673},{"mes":12,"medida":13124,"shopify":18885,"woo":6905,"wix":3840,"boleteria":40320,"odoo":23370},{"mes":13,"medida":13551,"shopify":20209,"woo":7189,"wix":4035,"boleteria":43680,"odoo":24068},{"mes":14,"medida":13978,"shopify":21533,"woo":7473,"wix":4230,"boleteria":47040,"odoo":24765},{"mes":15,"medida":14405,"shopify":22856,"woo":7756,"wix":4425,"boleteria":50400,"odoo":25463},{"mes":16,"medida":14832,"shopify":24180,"woo":8040,"wix":4620,"boleteria":53760,"odoo":26160},{"mes":17,"medida":15259,"shopify":25504,"woo":8324,"wix":4815,"boleteria":57120,"odoo":26858},{"mes":18,"medida":15686,"shopify":26828,"woo":8608,"wix":5010,"boleteria":60480,"odoo":27555},{"mes":19,"medida":16113,"shopify":28151,"woo":8891,"wix":5205,"boleteria":63840,"odoo":28253},{"mes":20,"medida":16540,"shopify":29475,"woo":9175,"wix":5400,"boleteria":67200,"odoo":28950},{"mes":21,"medida":16967,"shopify":30799,"woo":9459,"wix":5595,"boleteria":70560,"odoo":29648},{"mes":22,"medida":17394,"shopify":32123,"woo":9743,"wix":5790,"boleteria":73920,"odoo":30345},{"mes":23,"medida":17821,"shopify":33446,"woo":10026,"wix":5985,"boleteria":77280,"odoo":31043},{"mes":24,"medida":18248,"shopify":34770,"woo":10310,"wix":6180,"boleteria":80640,"odoo":31740},{"mes":25,"medida":18675,"shopify":36094,"woo":10594,"wix":6375,"boleteria":84000,"odoo":32438},{"mes":26,"medida":19102,"shopify":37418,"woo":10878,"wix":6570,"boleteria":87360,"odoo":33135},{"mes":27,"medida":19529,"shopify":38741,"woo":11161,"wix":6765,"boleteria":90720,"odoo":33833},{"mes":28,"medida":19956,"shopify":40065,"woo":11445,"wix":6960,"boleteria":94080,"odoo":34530},{"mes":29,"medida":20383,"shopify":41389,"woo":11729,"wix":7155,"boleteria":97440,"odoo":35228},{"mes":30,"medida":20810,"shopify":42713,"woo":12013,"wix":7350,"boleteria":100800,"odoo":35925},{"mes":31,"medida":21237,"shopify":44036,"woo":12296,"wix":7545,"boleteria":104160,"odoo":36623},{"mes":32,"medida":21664,"shopify":45360,"woo":12580,"wix":7740,"boleteria":107520,"odoo":37320},{"mes":33,"medida":22091,"shopify":46684,"woo":12864,"wix":7935,"boleteria":110880,"odoo":38018},{"mes":34,"medida":22518,"shopify":48008,"woo":13148,"wix":8130,"boleteria":114240,"odoo":38715},{"mes":35,"medida":22945,"shopify":49331,"woo":13431,"wix":8325,"boleteria":117600,"odoo":39413},{"mes":36,"medida":23372,"shopify":50655,"woo":13715,"wix":8520,"boleteria":120960,"odoo":40110}],"cruce":[{"id":"shopify","nombre":"Shopify + app de reservas","mes":6},{"id":"woo","nombre":"WordPress + WooCommerce","mes":null},{"id":"wix","nombre":"Wix (plan Business)","mes":null},{"id":"boleteria","nombre":"SaaS de boletería de buses","mes":3},{"id":"odoo","nombre":"ERP Odoo (6 usuarios)","mes":0}],"criterios":["Une pasaje y estacionamiento","Datos propios","Sin comisión por venta","Mapa de asientos y estados","Rápido de lanzar","Sin equipo técnico","Crece sin pagar por usuario","Reportes a medida"],"comparacion":{"medida":{"notas":[1,1,1,1,0,0,1,1],"si":"Proceso propio (2 empresas integradas), comisiones que crecerían con las ventas, datos como ventaja.","no":"Catálogo simple, poco presupuesto o sin nadie que lo mantenga."},"shopify":{"notas":[0,0,0,0.5,1,1,0.5,0.5],"si":"Tienda de productos con envío; urgencia por vender en días.","no":"Asientos, horarios y dos empresas: necesita apps y paga comisión (sin Shopify Payments en Perú)."},"woo":{"notas":[0.5,1,1,0.5,0.5,0,1,0.5],"si":"Ya tienen WordPress y alguien que maneje plugins; contenido + ventas simples.","no":"Lógica propia (F1, F2, F3): depende de plugins de terceros que se rompen al actualizar."},"wix":{"notas":[0,0,1,0,1,1,0.5,0],"si":"Página informativa o reservas simples sin integración.","no":"Reglas de negocio, estados en orden y datos compartidos entre empresas."},"boleteria":{"notas":[0,0,0,1,1,1,0,0.5],"si":"Operador pequeño sin equipo técnico que solo vende pasajes.","no":"Comisión de ~8 % por pasaje para siempre y no cubre el estacionamiento."},"odoo":{"notas":[0.5,1,1,0.5,0,0,0,1],"si":"Empresa mediana que además necesita contabilidad, inventario y RR. HH.","no":"Pyme que usaría pocos módulos: paga licencias por usuario y especialistas."}}};
+const DATOS = {"supuestos":{"pasajesMes":600,"reservasMes":250,"pasajePromedio":70,"reservaPromedio":45,"aCusco":0.6,"costoHora":8,"minutosAntes":12,"minutosDespues":2,"erroresAntes":0.06,"erroresDespues":0.01,"costoError":30,"ventaCruzadaAntes":0.05,"ventaCruzadaDespues":0.12,"margenEstacionamiento":0.7,"horasDesarrollo":320,"costoHoraDesarrollo":25,"hostingMes":172,"mantenimientoHorasMes":10,"dominioAnual":60},"indicadores":[{"id":"tiempo","nombre":"Tiempo por operación","formula":"minutos de trabajo ÷ operaciones","antes":12,"despues":2,"unidad":"min","mejor":"menos","viajerosCusco":360,"horasAhorradas":141.7},{"id":"errores","nombre":"% de reservas con error","formula":"reservas con error ÷ reservas","antes":6,"despues":1,"unidad":"%","mejor":"menos","viajerosCusco":360,"horasAhorradas":141.7},{"id":"cruzada","nombre":"Venta cruzada","formula":"reservas enlazadas ÷ pasajeros a Cusco","antes":5,"despues":12,"unidad":"%","mejor":"mas","viajerosCusco":360,"horasAhorradas":141.7},{"id":"ticket","nombre":"Ticket promedio por viajero","formula":"ventas (pasaje + estacionamiento) ÷ viajeros","antes":71.35,"despues":73.24,"unidad":"S/","mejor":"mas","viajerosCusco":360,"horasAhorradas":141.7},{"id":"horas","nombre":"Horas de trabajo al mes","formula":"operaciones × minutos ÷ 60","antes":170,"despues":28.3,"unidad":"h","mejor":"menos","viajerosCusco":360,"horasAhorradas":141.7}],"beneficios":{"horasAhorradas":141.7,"tiempo":1133.33,"errores":375,"reservasNuevas":25.2,"ventaCruzada":793.8,"bruto":2302.13,"operacion":427,"neto":1875.13},"inversion":8000,"meses":4.3,"sensibilidad":[{"escenario":"Pesimista","factor":0.5,"meses":11},{"escenario":"Esperado","factor":1,"meses":4.3},{"escenario":"Optimista","factor":1.3,"meses":3.1}],"plataformas":[{"id":"medida","nombre":"A medida (nuestro sistema)","inicial":8000,"mes":427,"comision":0,"cubreIntegracion":1,"mensual":427,"tco3":23372,"beneficio3":82877,"neto3":-59505},{"id":"shopify","nombre":"Shopify + app de reservas","inicial":3000,"mes":258.75,"comision":0.02,"cubreIntegracion":0.3,"mensual":1323.75,"tco3":50655,"beneficio3":24863,"neto3":25792},{"id":"woo","nombre":"WordPress + WooCommerce","inicial":3500,"mes":283.75,"comision":0,"cubreIntegracion":0.5,"mensual":283.75,"tco3":13715,"beneficio3":41438,"neto3":-27723},{"id":"wix","nombre":"Wix (plan Business)","inicial":1500,"mes":195,"comision":0,"cubreIntegracion":0.2,"mensual":195,"tco3":8520,"beneficio3":16575,"neto3":-8055},{"id":"boleteria","nombre":"SaaS de boletería de buses","inicial":0,"mes":0,"comision":0.08,"base":"pasajes","cubreIntegracion":0.15,"mensual":3360,"tco3":120960,"beneficio3":12432,"neto3":108528},{"id":"odoo","nombre":"ERP Odoo (6 usuarios)","inicial":15000,"mes":697.5,"comision":0,"cubreIntegracion":0.8,"mensual":697.5,"tco3":40110,"beneficio3":66301,"neto3":-26191}],"acumulado":[{"mes":0,"medida":8000,"shopify":3000,"woo":3500,"wix":1500,"boleteria":0,"odoo":15000},{"mes":1,"medida":8427,"shopify":4324,"woo":3784,"wix":1695,"boleteria":3360,"odoo":15698},{"mes":2,"medida":8854,"shopify":5648,"woo":4068,"wix":1890,"boleteria":6720,"odoo":16395},{"mes":3,"medida":9281,"shopify":6971,"woo":4351,"wix":2085,"boleteria":10080,"odoo":17093},{"mes":4,"medida":9708,"shopify":8295,"woo":4635,"wix":2280,"boleteria":13440,"odoo":17790},{"mes":5,"medida":10135,"shopify":9619,"woo":4919,"wix":2475,"boleteria":16800,"odoo":18488},{"mes":6,"medida":10562,"shopify":10943,"woo":5203,"wix":2670,"boleteria":20160,"odoo":19185},{"mes":7,"medida":10989,"shopify":12266,"woo":5486,"wix":2865,"boleteria":23520,"odoo":19883},{"mes":8,"medida":11416,"shopify":13590,"woo":5770,"wix":3060,"boleteria":26880,"odoo":20580},{"mes":9,"medida":11843,"shopify":14914,"woo":6054,"wix":3255,"boleteria":30240,"odoo":21278},{"mes":10,"medida":12270,"shopify":16238,"woo":6338,"wix":3450,"boleteria":33600,"odoo":21975},{"mes":11,"medida":12697,"shopify":17561,"woo":6621,"wix":3645,"boleteria":36960,"odoo":22673},{"mes":12,"medida":13124,"shopify":18885,"woo":6905,"wix":3840,"boleteria":40320,"odoo":23370},{"mes":13,"medida":13551,"shopify":20209,"woo":7189,"wix":4035,"boleteria":43680,"odoo":24068},{"mes":14,"medida":13978,"shopify":21533,"woo":7473,"wix":4230,"boleteria":47040,"odoo":24765},{"mes":15,"medida":14405,"shopify":22856,"woo":7756,"wix":4425,"boleteria":50400,"odoo":25463},{"mes":16,"medida":14832,"shopify":24180,"woo":8040,"wix":4620,"boleteria":53760,"odoo":26160},{"mes":17,"medida":15259,"shopify":25504,"woo":8324,"wix":4815,"boleteria":57120,"odoo":26858},{"mes":18,"medida":15686,"shopify":26828,"woo":8608,"wix":5010,"boleteria":60480,"odoo":27555},{"mes":19,"medida":16113,"shopify":28151,"woo":8891,"wix":5205,"boleteria":63840,"odoo":28253},{"mes":20,"medida":16540,"shopify":29475,"woo":9175,"wix":5400,"boleteria":67200,"odoo":28950},{"mes":21,"medida":16967,"shopify":30799,"woo":9459,"wix":5595,"boleteria":70560,"odoo":29648},{"mes":22,"medida":17394,"shopify":32123,"woo":9743,"wix":5790,"boleteria":73920,"odoo":30345},{"mes":23,"medida":17821,"shopify":33446,"woo":10026,"wix":5985,"boleteria":77280,"odoo":31043},{"mes":24,"medida":18248,"shopify":34770,"woo":10310,"wix":6180,"boleteria":80640,"odoo":31740},{"mes":25,"medida":18675,"shopify":36094,"woo":10594,"wix":6375,"boleteria":84000,"odoo":32438},{"mes":26,"medida":19102,"shopify":37418,"woo":10878,"wix":6570,"boleteria":87360,"odoo":33135},{"mes":27,"medida":19529,"shopify":38741,"woo":11161,"wix":6765,"boleteria":90720,"odoo":33833},{"mes":28,"medida":19956,"shopify":40065,"woo":11445,"wix":6960,"boleteria":94080,"odoo":34530},{"mes":29,"medida":20383,"shopify":41389,"woo":11729,"wix":7155,"boleteria":97440,"odoo":35228},{"mes":30,"medida":20810,"shopify":42713,"woo":12013,"wix":7350,"boleteria":100800,"odoo":35925},{"mes":31,"medida":21237,"shopify":44036,"woo":12296,"wix":7545,"boleteria":104160,"odoo":36623},{"mes":32,"medida":21664,"shopify":45360,"woo":12580,"wix":7740,"boleteria":107520,"odoo":37320},{"mes":33,"medida":22091,"shopify":46684,"woo":12864,"wix":7935,"boleteria":110880,"odoo":38018},{"mes":34,"medida":22518,"shopify":48008,"woo":13148,"wix":8130,"boleteria":114240,"odoo":38715},{"mes":35,"medida":22945,"shopify":49331,"woo":13431,"wix":8325,"boleteria":117600,"odoo":39413},{"mes":36,"medida":23372,"shopify":50655,"woo":13715,"wix":8520,"boleteria":120960,"odoo":40110}],"cruce":[{"id":"shopify","nombre":"Shopify + app de reservas","mes":6},{"id":"woo","nombre":"WordPress + WooCommerce","mes":null},{"id":"wix","nombre":"Wix (plan Business)","mes":null},{"id":"boleteria","nombre":"SaaS de boletería de buses","mes":3},{"id":"odoo","nombre":"ERP Odoo (6 usuarios)","mes":0}],"criterios":["Une pasaje y estacionamiento","Datos propios","Sin comisión por venta","Mapa de asientos y estados","Rápido de lanzar","Sin equipo técnico","Crece sin pagar por usuario","Reportes a medida"],"comparacion":{"medida":{"notas":[1,1,1,1,0,0,1,1],"si":"Proceso propio (2 empresas integradas), comisiones que crecerían con las ventas, datos como ventaja.","no":"Catálogo simple, poco presupuesto o sin nadie que lo mantenga."},"shopify":{"notas":[0,0,0,0.5,1,1,0.5,0.5],"si":"Tienda de productos con envío; urgencia por vender en días.","no":"Asientos, horarios y dos empresas: necesita apps y paga comisión (sin Shopify Payments en Perú)."},"woo":{"notas":[0.5,1,1,0.5,0.5,0,1,0.5],"si":"Ya tienen WordPress y alguien que maneje plugins; contenido + ventas simples.","no":"Lógica propia (F1, F2, F3): depende de plugins de terceros que se rompen al actualizar."},"wix":{"notas":[0,0,1,0,1,1,0.5,0],"si":"Página informativa o reservas simples sin integración.","no":"Reglas de negocio, estados en orden y datos compartidos entre empresas."},"boleteria":{"notas":[0,0,0,1,1,1,0,0.5],"si":"Operador pequeño sin equipo técnico que solo vende pasajes.","no":"Comisión de ~8 % por pasaje para siempre y no cubre el estacionamiento."},"odoo":{"notas":[0.5,1,1,0.5,0,0,0,1],"si":"Empresa mediana que además necesita contabilidad, inventario y RR. HH.","no":"Pyme que usaría pocos módulos: paga licencias por usuario y especialistas."}}};
 const soles = (n) => 'S/ ' + Number(n).toLocaleString('es-PE', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
 const soles2 = (n) => 'S/ ' + Number(n).toLocaleString('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const COLOR = { medida: '#3ccf8e', shopify: '#9bd36b', woo: '#c48ef2', wix: '#5aa9ff', boleteria: '#f2994a', odoo: '#ff7fa8' };
@@ -553,6 +670,14 @@ $('#ecuacion').innerHTML = terminos.map(([c, n, v, f], i) => `${i ? `<span class
 const total = b.tiempo + b.errores + b.ventaCruzada;
 $('#apilada').innerHTML = [['#3ccf8e', b.tiempo], ['#5aa9ff', b.errores], ['#f2994a', b.ventaCruzada]].map(([c, v]) => `<span style="background:${c}" data-w="${(v / total) * 100}"></span>`).join('');
 
+// Contador de la ganancia acumulada: mes 0 → 36
+function acumular() {
+  const neto = DATOS.beneficios.neto, inv = DATOS.inversion, mesEl = $('#acum-mes'), valEl = $('#acum-val');
+  const pinta = (k) => { const v = -inv + k * neto; mesEl.textContent = k; valEl.textContent = `${v < 0 ? '−' : '+'}${soles(Math.abs(v))}`; valEl.classList.toggle('neg', v < 0); };
+  if (document.body.classList.contains('pdf')) return pinta(36);
+  let k = 0; clearInterval(acumular.t); pinta(0);
+  acumular.t = setInterval(() => { k += 1; pinta(k); if (k >= 36) clearInterval(acumular.t); }, 70);
+}
 // ----- Lámina 10: recuperación -----
 $('#formula-rec').textContent = `recuperación = inversión ÷ beneficio neto = ${soles(DATOS.inversion)} ÷ ${soles(b.neto)}`;
 $('#inversion-txt').innerHTML = `Inversión: <strong>${s.horasDesarrollo} h × ${soles(s.costoHoraDesarrollo)} = ${soles(DATOS.inversion)}</strong>. Después, el hosting cuesta ${soles(s.hostingMes)} al mes (Render, Neon, Vercel).`;
@@ -572,7 +697,7 @@ $('#escenarios').innerHTML = DATOS.sensibilidad.map((e) => `<div class="escenari
     ${Array.from({ length: meses + 1 }, (_, k) => k % 3 === 0 ? `<text x="${X(k)}" y="${H - 6}" fill="#9db3ab" font-size="11" text-anchor="middle" font-family="JetBrains Mono">${k}</text>` : '').join('')}
     <polyline points="${puntos}" fill="none" stroke="#ffd28a" stroke-width="3" class="trazo" style="stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset 1.6s ease"/>
     <line x1="${X(cruce)}" x2="${X(cruce)}" y1="${m.t}" y2="${H - m.b}" stroke="#3ccf8e" stroke-dasharray="4 4"/>
-    <text x="${X(cruce) + 6}" y="${m.t + 12}" fill="#3ccf8e" font-size="12" font-family="JetBrains Mono">mes ${cruce}: se recupera</text>
+    <text x="${X(cruce) + 6}" y="${m.t + 40}" fill="#3ccf8e" font-size="12" font-family="JetBrains Mono">mes ${cruce}: se recupera</text>
     <text x="${m.l}" y="${m.t + 8}" fill="#9db3ab" font-size="11" font-family="JetBrains Mono">beneficio acumulado − inversión · eje: meses</text>`;
 })();
 
@@ -643,6 +768,8 @@ function activarPaso(el) {
   el.querySelectorAll('[data-valor]').forEach((x) => contar(x, Number(x.dataset.valor), (n) => soles(n)));
   el.querySelectorAll('.trazo').forEach((x) => { x.style.strokeDashoffset = 0; });
   if (el.matches('.trazo')) el.style.strokeDashoffset = 0;
+  el.querySelectorAll('animateMotion').forEach((a) => { try { a.beginElement(); } catch {} });
+  if (el.dataset.acum) acumular();
   const g = el.querySelector('#meses') || (el.id === 'meses' ? el : null);
   if (g) contar(g, DATOS.meses, (n) => n.toFixed(1), 1600);
 }

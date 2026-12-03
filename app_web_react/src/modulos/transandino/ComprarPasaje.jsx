@@ -88,7 +88,7 @@ export function ComprarPasaje() {
             <Link className="btn btn-borde" to={esPersonal ? '/app/transandino/panel' : '/app/transandino/mis-pasajes'}>{esPersonal ? 'Ir al panel' : 'Ver mis pasajes'}</Link>
             <button type="button" className="btn btn-borde" onClick={() => { setComprado(null); setVuelta(null); setViaje({ ...viaje, asiento: null, ida_vuelta: false, cupon: '' }); }}>Comprar otro</button>
           </div>
-          {!esPersonal && <p className="nota">¿Llegas al aeropuerto? Reserva tu estacionamiento: la fecha y la hora ya vienen llenas.</p>}
+          {!esPersonal && <p className="nota">¿Dejas tu auto en el aeropuerto del Cusco? Resérvalo hasta la hora en que llega este bus: se calcula solo.</p>}
         </div>
         <DialogoPago abierto={pagando} concepto={vuelta ? `Pasajes ${comprado.codigo} y ${vuelta.codigo}` : `Pasaje ${comprado.codigo}`}
           monto={vuelta ? Number(comprado.precio) + Number(vuelta.precio) : comprado.precio} permitirEfectivo={esPersonal}

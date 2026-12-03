@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { reservasApi } from '../../api/servicios.api.js';
 import { Desglose } from '../../components/Desglose.jsx';
 
-export function FormReserva({ reserva, setReserva, precargados = [], tipo = 'auto', sinNombre = false }) {
+export function FormReserva({ reserva, setReserva, precargados = [], tipo = 'auto', sinNombre = false, horasFijas = false }) {
   const [cotizacion, setCotizacion] = useState(null);
   const cambiar = (campo) => (e) => setReserva({ ...reserva, [campo]: e.target.type === 'checkbox' ? e.target.checked : e.target.value });
   const etiqueta = (campo) => precargados.includes(campo) && <span className="precargado">precargado</span>;
@@ -29,12 +29,12 @@ export function FormReserva({ reserva, setReserva, precargados = [], tipo = 'aut
             <input className={clase('nombre_pasajero')} value={reserva.nombre_pasajero} onChange={cambiar('nombre_pasajero')} required minLength={2} maxLength={80} />
           </label>
         )}
-        <label>Ingreso {etiqueta('fecha_hora_entrada')}
+        <label>{horasFijas ? 'Dejas tu auto' : 'Ingreso'} {etiqueta('fecha_hora_entrada')}
           <input className={clase('fecha_hora_entrada')} type="datetime-local" value={reserva.fecha_hora_entrada} onChange={cambiar('fecha_hora_entrada')} required />
         </label>
         <label>Horas {etiqueta('horas')}
-          <input className={clase('horas')} type="number" min="1" max="240" step="1" value={reserva.horas} onChange={cambiar('horas')} required />
-          <small>Hora o fracción · tope S/ 60 por día · nocturna S/ 20</small>
+          <input className={clase('horas')} type="number" min="1" max="240" step="1" value={reserva.horas} onChange={cambiar('horas')} required readOnly={horasFijas} />
+          <small>{horasFijas ? 'Hasta que llega tu bus · tope S/ 60 por día' : 'Hora o fracción · tope S/ 60 por día · nocturna S/ 20'}</small>
         </label>
       </div>
       {tipo === 'auto' && (

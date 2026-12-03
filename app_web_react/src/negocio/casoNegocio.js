@@ -20,7 +20,7 @@ export const SUPUESTOS = {
   erroresDespues: 0.01,
   costoError: 30,             // S/ por error (tiempo de corrección + compensación al cliente)
   ventaCruzadaAntes: 0.05,    // pasajeros a Cusco que también reservaban estacionamiento
-  ventaCruzadaDespues: 0.2,
+  ventaCruzadaDespues: 0.12,  // meta realista: 12 de cada 100 pasajeros a Cusco
   margenEstacionamiento: 0.7, // parte de cada reserva que queda como ganancia
   horasDesarrollo: 320,       // 2 integrantes × 160 h
   costoHoraDesarrollo: 25,    // S/ por hora de desarrollo

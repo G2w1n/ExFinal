@@ -28,7 +28,7 @@ export function LlegadasEsperadas() {
   }
 
   return (
-    <Pagina modulo="aeropuerto" titulo="Llegadas esperadas" intro="Pasajeros de TransAndino que llegan con reserva de estacionamiento, por hora de llegada del bus."
+    <Pagina modulo="aeropuerto" titulo="Llegadas esperadas" intro="Dueños que vuelven en bus de TransAndino a recoger su auto, ordenados por la hora de llegada del bus."
       acciones={(
         <label className="campo-linea">Fecha
           <input type="date" value={fecha} onChange={(e) => setFecha(e.target.value)} />

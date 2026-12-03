@@ -18,6 +18,12 @@ import { useAvisos } from '../../context/AvisosContext.jsx';
 import { dentroDe, fechaHora, soles } from '../../utils/formato.js';
 import { FormReserva } from './FormReserva.jsx';
 
+// Horas entre que deja el auto y que lo recoge (llegada del bus), entre 1 y 240
+export function horasHastaRecojo(entrada, recojo) {
+  const h = Math.ceil((new Date(recojo) - new Date(entrada)) / 3600000);
+  return Math.min(240, Math.max(1, Number.isFinite(h) ? h : 1));
+}
+
 export function Reservar() {
   const { usuario } = useAuth();
   const avisar = useAvisos();
@@ -36,10 +42,19 @@ export function Reservar() {
     integracionesApi.prellenado(idPasaje)
       .then((p) => {
         setPasaje(p);
-        setReserva((r) => ({ ...r, fecha_hora_entrada: p.fecha_hora_entrada, nombre_pasajero: p.nombre_pasajero, horas: p.horas }));
+        // El auto se queda hasta que llega el bus: el fin de la estadía es la llegada (+30 min para salir del terminal)
+        const entrada = dentroDe(3).slice(0, 14) + '00';
+        setReserva((r) => ({ ...r, fecha_hora_entrada: entrada, nombre_pasajero: p.nombre_pasajero, horas: horasHastaRecojo(entrada, p.fecha_hora_entrada) }));
       })
       .catch((e) => setErrorPasaje(mensajeDeError(e)));
   }, [idPasaje]);
+
+  // Con pasaje: al cambiar cuándo deja el auto, las horas se recalculan hasta la llegada del bus
+  useEffect(() => {
+    if (!pasaje) return;
+    const horas = horasHastaRecojo(reserva.fecha_hora_entrada, pasaje.fecha_hora_entrada);
+    if (horas !== Number(reserva.horas)) setReserva((r) => ({ ...r, horas }));
+  }, [pasaje, reserva.fecha_hora_entrada, reserva.horas]);
 
   async function guardar(e) {
     e.preventDefault();
@@ -92,8 +107,8 @@ export function Reservar() {
       {pasaje && <PasosViaje actual={2} />}
       {pasaje && (
         <p className="banda-info">
-          Pasaje <strong>{pasaje.pasaje_codigo}</strong> · {pasaje.ruta} · llegas el {fechaHora(pasaje.hora_llegada)}.
-          Ya llenamos tus datos: solo escribe tu placa.
+          Pasaje <strong>{pasaje.pasaje_codigo}</strong> · {pasaje.ruta} · tu bus llega el {fechaHora(pasaje.hora_llegada)}.
+          Tu auto queda guardado hasta esa hora: solo indica cuándo lo dejas y tu placa; las horas se calculan solas.
         </p>
       )}
       {errorPasaje && <p className="caja-error" role="alert">{errorPasaje}</p>}
@@ -103,7 +118,7 @@ export function Reservar() {
             <input className="campo-precargado" value={`${pasaje.pasaje_codigo} · ${pasaje.ruta}`} readOnly />
           </label>
         )}
-        <FormReserva reserva={reserva} setReserva={setReserva} precargados={pasaje ? ['fecha_hora_entrada', 'nombre_pasajero', 'horas'] : []} />
+        <FormReserva reserva={reserva} setReserva={setReserva} precargados={pasaje ? ['nombre_pasajero', 'horas'] : []} horasFijas={Boolean(pasaje)} />
         {error && <p className="error-campo" role="alert">{error}</p>}
         <button className="btn btn-aero" type="submit" disabled={enviando}>{enviando ? 'Guardando…' : 'Reservar'}</button>
       </form>

@@ -20,7 +20,8 @@ export const app = express();
 
 // CORS_ORIGIN: links del frontend separados por coma. Acepta * en el nombre del sitio,
 // por ejemplo https://exfinal*.vercel.app (producción y vistas previas de Vercel)
-const origenes = String(process.env.CORS_ORIGIN ?? 'http://localhost:5173')
+// La web también se publica en Render (sitio estático viajeacusco): siempre permitida
+const origenes = [String(process.env.CORS_ORIGIN ?? 'http://localhost:5173'), 'https://viajeacusco*.onrender.com'].join(',')
   .split(',').map((o) => o.trim().replace(/\/+$/, '')).filter(Boolean)
   .map((o) => new RegExp(`^${o.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '[a-z0-9-]*')}$`, 'i'));
 export const origenPermitido = (origen) => !origen || origenes.some((r) => r.test(origen));
